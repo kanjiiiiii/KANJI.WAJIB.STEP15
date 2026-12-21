@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuis Kanji Jepang (Bab 16–18 • 39 Kosakata) - Alif</title>
+  <title>Kuis Kanji Jepang (A2.1 &amp; A2.2 • 39 Kosakata) - Alif</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -93,9 +93,9 @@
     .bab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .bab-btn {
       border: 1.5px solid var(--border); background: #fff; color: #334155;
-      border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 700;
+      border-radius: 10px; padding: 9px 8px; font-size: 12.5px; font-weight: 700;
       cursor: pointer; font-family: inherit; transition: all 0.15s ease;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 4px; text-align: center;
     }
     .bab-btn:hover { border-color: #818cf8; }
     .bab-btn.active {
@@ -239,9 +239,9 @@
           <span class="chip">留学する</span>
         </div>
 
-        <h1 class="hero-title">Kuis Kanji Bab 16–18</h1>
+        <h1 class="hero-title">Kuis Kanji A2.1 &amp; A2.2</h1>
         <p class="hero-desc">
-          Tanpa hint furigana &amp; romaji di dalam soal! Pilih bab yang mau kamu hafalkan (bisa 1, 2, atau 3 bab sekaligus).
+          Tanpa hint furigana &amp; romaji di dalam soal! Pilih bab yang mau kamu hafalkan (bisa 1, 2, atau semua bab sekaligus).
         </p>
 
         <!-- Instagram Credit Badge -->
@@ -261,9 +261,9 @@
           <div class="bab-label">📚 Pilih Bab (Bisa Gabung 1, 2, atau 3 Bab)</div>
           <div class="bab-grid">
             <button type="button" class="bab-btn active" data-bab="all" id="btnBabAll">✨ Semua Bab (39)</button>
-            <button type="button" class="bab-btn" data-bab="16">Bab 16 (19)</button>
-            <button type="button" class="bab-btn" data-bab="17">Bab 17 (10)</button>
-            <button type="button" class="bab-btn" data-bab="18">Bab 18 (10)</button>
+            <button type="button" class="bab-btn" data-bab="9-10-a21">Bab 9&amp;10 A2.1 (19)</button>
+            <button type="button" class="bab-btn" data-bab="9-a22">Bab 9 A2.2 (10)</button>
+            <button type="button" class="bab-btn" data-bab="10-a22">Bab 10 A2.2 (10)</button>
           </div>
           <div class="bab-summary" id="babSummary">Aktif: Semua Bab • Total 39 kosakata</div>
         </div>
@@ -313,7 +313,7 @@
         <div class="prompt-box">
           <div class="q-badges">
             <span class="q-badge" id="qBadge">PILIHAN GANDA</span>
-            <span class="q-badge bab-tag" id="qBabTag">Bab 16</span>
+            <span class="q-badge bab-tag" id="qBabTag">Bab 9&amp;10 A2.1</span>
           </div>
           <div class="q-instruction" id="qInstruction">Pilih jawaban yang benar:</div>
           <div class="q-main" id="qMain">高校</div>
@@ -395,7 +395,7 @@
       <section class="screen" id="studyScreen">
         <div class="quiz-meta">
           <span id="fcCount">Kartu 1 dari 39</span>
-          <span class="pill" id="fcBabPill">Bab 16</span>
+          <span class="pill" id="fcBabPill">Bab 9&amp;10 A2.1</span>
         </div>
 
         <div class="flashcard" id="flashcard">
@@ -424,165 +424,173 @@
   </div>
 
   <script>
+    const BAB_LABELS = {
+      "9-10-a21": "Bab 9&10 A2.1",
+      "9-a22": "Bab 9 A2.2",
+      "10-a22": "Bab 10 A2.2"
+    };
+
+    const BAB_ORDER = ["9-10-a21", "9-a22", "10-a22"];
+
     const KANJI_DATA = [
-      // === BAB 16 (19 Kosakata) ===
-      { bab: 16, kanji: "高校", hira: "こうこう", romaji: "koukou", typeKeys: "k-o-u-k-o-u", meaning: "SMA",
+      // === BAB 9 & 10 A2.1 (19 Kosakata) ===
+      { bab: "9-10-a21", kanji: "高校", hira: "こうこう", romaji: "koukou", typeKeys: "k-o-u-k-o-u", meaning: "SMA",
         kanjiDist: ["高枝", "高検", "嵩校"], hiraDist: ["ここう", "こうこ", "ごうこう"], meaningDist: ["SMP", "Universitas", "Sekolah Dasar"],
         exJp: "高校のとき、日本語を勉強しました。", exRead: "こうこうのとき、にほんごをべんきょうしました。", exId: "Waktu SMA, saya belajar bahasa Jepang.",
         tip: "Vokal panjang ganda: こう (kou) + こう (kou)." },
-      { bab: 16, kanji: "大学", hira: "だいがく", romaji: "daigaku", typeKeys: "d-a-i-g-a-k-u", meaning: "Universitas",
+      { bab: "9-10-a21", kanji: "大学", hira: "だいがく", romaji: "daigaku", typeKeys: "d-a-i-g-a-k-u", meaning: "Universitas",
         kanjiDist: ["太学", "天学", "大覚"], hiraDist: ["たいがく", "だいかく", "でいがく"], meaningDist: ["SMA", "Sekolah Kejuruan", "Perpustakaan"],
         exJp: "大学で経済を勉強しています。", exRead: "だいがくでけいざいをべんきょうしています。", exId: "Saya belajar ekonomi di universitas.",
         tip: "大 pakai dakuten だ (da) dan 学 pakai が (ga)." },
-      { bab: 16, kanji: "練習", hira: "れんしゅう", romaji: "renshuu", typeKeys: "r-e-n-n-s-h-u-u", meaning: "Latihan",
+      { bab: "9-10-a21", kanji: "練習", hira: "れんしゅう", romaji: "renshuu", typeKeys: "r-e-n-n-s-h-u-u", meaning: "Latihan",
         kanjiDist: ["練羽", "錬習", "練曜"], hiraDist: ["れんしゅ", "れいしゅう", "らんしゅう"], meaningDist: ["Ujian", "Tugas", "Pelajaran"],
         exJp: "毎日、漢字を練習します。", exRead: "まいにち、かんじをれんしゅうします。", exId: "Setiap hari saya latihan Kanji.",
         tip: "Vokal panjang しゅう (shuu), bukan しゅ." },
-      { bab: 16, kanji: "漢字", hira: "かんじ", romaji: "kanji", typeKeys: "k-a-n-n-j-i", meaning: "Huruf Kanji",
+      { bab: "9-10-a21", kanji: "漢字", hira: "かんじ", romaji: "kanji", typeKeys: "k-a-n-n-j-i", meaning: "Huruf Kanji",
         kanjiDist: ["漢子", "難字", "漢学"], hiraDist: ["かんち", "がんじ", "こんじ"], meaningDist: ["Hiragana", "Katakana", "Kamus"],
         exJp: "この漢字は難しいです。", exRead: "このかんじはむずかしいです。", exId: "Kanji ini sulit.",
         tip: "Pakai じ (ji), bukan ち (chi)." },
-      { bab: 16, kanji: "無料", hira: "むりょう", romaji: "muryou", typeKeys: "m-u-r-y-o-u", meaning: "Gratis",
+      { bab: "9-10-a21", kanji: "無料", hira: "むりょう", romaji: "muryou", typeKeys: "m-u-r-y-o-u", meaning: "Gratis",
         kanjiDist: ["無半", "舞料", "無科"], hiraDist: ["むりょ", "むろう", "もりょう"], meaningDist: ["Diskon", "Berbayar", "Murah"],
         exJp: "この教室は無料です。", exRead: "このきょうしつはむりょうです。", exId: "Kelas ini gratis.",
         tip: "むりょう (pakai りょ + う), bukan むろう." },
-      { bab: 16, kanji: "言う", hira: "いう", romaji: "iu", typeKeys: "i-u", meaning: "Berkata",
+      { bab: "9-10-a21", kanji: "言う", hira: "いう", romaji: "iu", typeKeys: "i-u", meaning: "Berkata",
         kanjiDist: ["言え", "計う", "信う"], hiraDist: ["ゆう", "おう", "えう"], meaningDist: ["Mendengar", "Membaca", "Menulis"],
         exJp: "もう一度言ってください。", exRead: "もういちどいってください。", exId: "Tolong katakan sekali lagi.",
         tip: "Secara tulisan hiragana selalu いう (iu)." },
-      { bab: 16, kanji: "書く", hira: "かく", romaji: "kaku", typeKeys: "k-a-k-u", meaning: "Menulis",
+      { bab: "9-10-a21", kanji: "書く", hira: "かく", romaji: "kaku", typeKeys: "k-a-k-u", meaning: "Menulis",
         kanjiDist: ["画く", "昼く", "書ぐ"], hiraDist: ["かぐ", "がく", "さく"], meaningDist: ["Membaca", "Menggambar", "Menghapus"],
         exJp: "ここに名前を書いてください。", exRead: "ここになまえをかいてください。", exId: "Tolong tulis nama di sini.",
         tip: "Bentuk kamusnya かく (kaku), bukan 画く." },
-      { bab: 16, kanji: "貸す", hira: "かす", romaji: "kasu", typeKeys: "k-a-s-u", meaning: "Meminjamkan",
+      { bab: "9-10-a21", kanji: "貸す", hira: "かす", romaji: "kasu", typeKeys: "k-a-s-u", meaning: "Meminjamkan",
         kanjiDist: ["借す", "賃す", "貨す"], hiraDist: ["かりる", "かざす", "かじゅ"], meaningDist: ["Meminjam", "Mengembalikan", "Membeli"],
         exJp: "ペンを貸してもらえませんか。", exRead: "ペンをかしてもらえませんか。", exId: "Bolehkah saya meminjam pulpen?",
         tip: "貸す (かす) = meminjamkan. Jangan tertukar dengan 借りる (meminjam)." },
-      { bab: 16, kanji: "教える", hira: "おしえる", romaji: "oshieru", typeKeys: "o-s-h-i-e-r-u", meaning: "Mengajar / Memberitahu",
+      { bab: "9-10-a21", kanji: "教える", hira: "おしえる", romaji: "oshieru", typeKeys: "o-s-h-i-e-r-u", meaning: "Mengajar / Memberitahu",
         kanjiDist: ["数える", "考る", "学える"], hiraDist: ["おぼえる", "おそわる", "かぞえる"], meaningDist: ["Belajar", "Menghafal", "Menghitung"],
         exJp: "先生に道を教えてもらいました。", exRead: "せんせいにみちをおしえてもらいました。", exId: "Saya diberitahu jalan oleh guru.",
         tip: "教える = mengajar/memberitahu; 数える (かぞえる) = menghitung." },
-      { bab: 16, kanji: "説明する", hira: "せつめいする", romaji: "setsumei suru", typeKeys: "s-e-t-s-u-m-e-i-s-u-r-u", meaning: "Menjelaskan",
+      { bab: "9-10-a21", kanji: "説明する", hira: "せつめいする", romaji: "setsumei suru", typeKeys: "s-e-t-s-u-m-e-i-s-u-r-u", meaning: "Menjelaskan",
         kanjiDist: ["説朋する", "読明する", "談明する"], hiraDist: ["せつめする", "せつみょうする", "ぜつめいする"], meaningDist: ["Membaca", "Menanyakan", "Menerjemahkan"],
         exJp: "先生がルールを説明します。", exRead: "せんせいがルールをせつめいします。", exId: "Guru menjelaskan peraturannya.",
         tip: "説 = せつ, 明 = めい." },
-      { bab: 16, kanji: "午前", hira: "ごぜん", romaji: "gozen", typeKeys: "g-o-z-e-n-n", meaning: "AM (Pagi / Sebelum Tengah Hari)",
+      { bab: "9-10-a21", kanji: "午前", hira: "ごぜん", romaji: "gozen", typeKeys: "g-o-z-e-n-n", meaning: "AM (Pagi / Sebelum Tengah Hari)",
         kanjiDist: ["牛前", "午煎", "平前"], hiraDist: ["ごせん", "こぜん", "ごれん"], meaningDist: ["PM (Siang/Malam)", "Tengah Malam", "Kemarin"],
         exJp: "午前9時に始まります。", exRead: "ごぜんくじにはじまります。", exId: "Mulai jam 9 pagi (AM).",
         tip: "午前 (ごぜん) = AM. Bagian atas 午 tidak menembus garis seperti 牛." },
-      { bab: 16, kanji: "午後", hira: "ごご", romaji: "gogo", typeKeys: "g-o-g-o", meaning: "PM (Siang–Malam / Setelah Tengah Hari)",
+      { bab: "9-10-a21", kanji: "午後", hira: "ごご", romaji: "gogo", typeKeys: "g-o-g-o", meaning: "PM (Siang–Malam / Setelah Tengah Hari)",
         kanjiDist: ["牛後", "午役", "午復"], hiraDist: ["ここ", "ごこ", "こご"], meaningDist: ["AM (Pagi)", "Dini Hari", "Besok"],
         exJp: "午後2時に会いましょう。", exRead: "ごごにじにあいましょう。", exId: "Mari bertemu jam 2 siang (PM).",
         tip: "Dua-duanya pakai dakuten: ごご (gogo)." },
-      { bab: 16, kanji: "教科書", hira: "きょうかしょ", romaji: "kyoukasho", typeKeys: "k-y-o-u-k-a-s-h-o", meaning: "Buku pelajaran",
+      { bab: "9-10-a21", kanji: "教科書", hira: "きょうかしょ", romaji: "kyoukasho", typeKeys: "k-y-o-u-k-a-s-h-o", meaning: "Buku pelajaran",
         kanjiDist: ["数科書", "教料書", "教画書"], hiraDist: ["きょうがしょ", "きょかしょ", "きょうかしょう"], meaningDist: ["Buku catatan", "Kamus", "Majalah"],
         exJp: "教科書を忘れないでください。", exRead: "きょうかしょをわすれないでください。", exId: "Jangan lupa bawa buku pelajaran.",
         tip: "しょ pendek (bukan しょう), きょう panjang." },
-      { bab: 16, kanji: "教室", hira: "きょうしつ", romaji: "kyoushitsu", typeKeys: "k-y-o-u-s-h-i-t-s-u", meaning: "Ruang kelas",
+      { bab: "9-10-a21", kanji: "教室", hira: "きょうしつ", romaji: "kyoushitsu", typeKeys: "k-y-o-u-s-h-i-t-s-u", meaning: "Ruang kelas",
         kanjiDist: ["数室", "教屋", "教空"], hiraDist: ["きょしつ", "ぎょうしつ", "きょうじつ"], meaningDist: ["Perpustakaan", "Kantor", "Aula"],
         exJp: "教室は3階にあります。", exRead: "きょうしつはさんがいにあります。", exId: "Ruang kelas ada di lantai 3.",
         tip: "教 = きょう (panjang), 室 = しつ." },
-      { bab: 16, kanji: "先生", hira: "せんせい", romaji: "sensei", typeKeys: "s-e-n-n-s-e-i", meaning: "Guru",
+      { bab: "9-10-a21", kanji: "先生", hira: "せんせい", romaji: "sensei", typeKeys: "s-e-n-n-s-e-i", meaning: "Guru",
         kanjiDist: ["光生", "先牛", "洗生"], hiraDist: ["せんせ", "ぜんせい", "さんせい"], meaningDist: ["Murid", "Senior", "Dokter hewan"],
         exJp: "先生、質問があります。", exRead: "せんせい、しつもんがあります。", exId: "Guru, saya ada pertanyaan.",
         tip: "Pakai せい (sei), bukan せ." },
-      { bab: 16, kanji: "全部", hira: "ぜんぶ", romaji: "zenbu", typeKeys: "z-e-n-n-b-u", meaning: "Semuanya",
+      { bab: "9-10-a21", kanji: "全部", hira: "ぜんぶ", romaji: "zenbu", typeKeys: "z-e-n-n-b-u", meaning: "Semuanya",
         kanjiDist: ["金部", "全陪", "全倍"], hiraDist: ["せんぶ", "ぜんぷ", "ぜんぽ"], meaningDist: ["Sebagian", "Sedikit", "Kosong"],
         exJp: "全部で5回のコースです。", exRead: "ぜんぶでごかいのコースです。", exId: "Ini kursus dengan total semuanya 5 kali.",
         tip: "Dua-duanya dakuten: ぜ (ze) + ぶ (bu)." },
-      { bab: 16, kanji: "～回", hira: "かい", romaji: "kai", typeKeys: "k-a-i", meaning: "~ kali",
+      { bab: "9-10-a21", kanji: "～回", hira: "かい", romaji: "kai", typeKeys: "k-a-i", meaning: "~ kali",
         kanjiDist: ["～口", "～日", "～国"], hiraDist: ["がい", "かえ", "けい"], meaningDist: ["~ buah", "~ orang", "~ hari"],
         exJp: "週に2回練習します。", exRead: "しゅうににかいれんしゅうします。", exId: "Saya latihan 2 kali seminggu.",
         tip: "Kotak di dalam kotak = 回 (かい / kali)." },
-      { bab: 16, kanji: "参加する", hira: "さんかする", romaji: "sanka suru", typeKeys: "s-a-n-n-k-a-s-u-r-u", meaning: "Ikut serta",
+      { bab: "9-10-a21", kanji: "参加する", hira: "さんかする", romaji: "sanka suru", typeKeys: "s-a-n-n-k-a-s-u-r-u", meaning: "Ikut serta",
         kanjiDist: ["参力する", "参功する", "惨加する"], hiraDist: ["さんがする", "さんきする", "ぜんかする"], meaningDist: ["Membatalkan", "Mengundang", "Menonton"],
         exJp: "イベントに参加したいです。", exRead: "イベントにさんかしたいです。", exId: "Saya ingin ikut serta dalam acara itu.",
         tip: "参 = さん, 加 = か (tanpa dakuten)." },
-      { bab: 16, kanji: "用意する", hira: "よういする", romaji: "youi suru", typeKeys: "y-o-u-i-s-u-r-u", meaning: "Menyiapkan",
+      { bab: "9-10-a21", kanji: "用意する", hira: "よういする", romaji: "youi suru", typeKeys: "y-o-u-i-s-u-r-u", meaning: "Menyiapkan",
         kanjiDist: ["用意すゐ", "用音する", "角意する"], hiraDist: ["よいする", "ゆういする", "よういじる"], meaningDist: ["Menggunakan", "Membereskan", "Menghabiskan"],
         exJp: "筆記用具を用意してください。", exRead: "ひっきようぐをよういしてください。", exId: "Tolong siapkan alat tulis.",
         tip: "用 = よう (panjang), 意 = い." },
 
-      // === BAB 17 (10 Kosakata) ===
-      { bab: 17, kanji: "最近", hira: "さいきん", romaji: "saikin", typeKeys: "s-a-i-k-i-n-n", meaning: "Akhir-akhir ini / Baru-baru ini",
+      // === BAB 9 A2.2 (10 Kosakata) ===
+      { bab: "9-a22", kanji: "最近", hira: "さいきん", romaji: "saikin", typeKeys: "s-a-i-k-i-n-n", meaning: "Akhir-akhir ini / Baru-baru ini",
         kanjiDist: ["最返", "取近", "最進"], hiraDist: ["ざいきん", "さいぎん", "せいけん"], meaningDist: ["Dahulu kala", "Tahun depan", "Setiap hari"],
         exJp: "最近、趣味のサークルに入って、友だちが増えました。", exRead: "さいきん、しゅみのサークルにはいって、ともだちがふえました。", exId: "Akhir-akhir ini saya ikut komunitas hobi, lalu teman saya bertambah.",
         tip: "最 = さい (sai), 近 = きん (kin)." },
-      { bab: 17, kanji: "授業", hira: "じゅぎょう", romaji: "jugyou", typeKeys: "j-u-g-y-o-u", meaning: "Pelajaran / Kelas",
+      { bab: "9-a22", kanji: "授業", hira: "じゅぎょう", romaji: "jugyou", typeKeys: "j-u-g-y-o-u", meaning: "Pelajaran / Kelas",
         kanjiDist: ["受業", "授養", "投業"], hiraDist: ["じゅうぎょう", "じゅぎょ", "しゅぎょう"], meaningDist: ["Ujian", "Pekerjaan rumah", "Liburan"],
         exJp: "日本語の授業は、きびしくて大変でした。", exRead: "にほんごのじゅぎょうは、きびしくてたいへんでした。", exId: "Kelas bahasa Jepang ketat dan melelahkan.",
         tip: "じゅ pendek, ぎょう panjang! Jangan tertukar dengan じゅうぎょう." },
-      { bab: 17, kanji: "問題", hira: "もんだい", romaji: "mondai", typeKeys: "m-o-n-n-d-a-i", meaning: "Masalah / Soal",
+      { bab: "9-a22", kanji: "問題", hira: "もんだい", romaji: "mondai", typeKeys: "m-o-n-n-d-a-i", meaning: "Masalah / Soal",
         kanjiDist: ["問頭", "間題", "聞題"], hiraDist: ["もんたい", "もんてい", "ぼんだい"], meaningDist: ["Jawaban", "Pendapat", "Pengalaman"],
         exJp: "何か問題や困ったことはありませんか？", exRead: "なにかもんだいやこまったことはありませんか？", exId: "Apakah ada masalah atau hal yang merepotkan?",
         tip: "問 = もん (pintu + mulut), 題 = だい (pakai dakuten だ)." },
-      { bab: 17, kanji: "大変(な)", hira: "たいへん", romaji: "taihen", typeKeys: "t-a-i-h-e-n-n", meaning: "Berat / Susah / Merepotkan",
+      { bab: "9-a22", kanji: "大変(な)", hira: "たいへん", romaji: "taihen", typeKeys: "t-a-i-h-e-n-n", meaning: "Berat / Susah / Merepotkan",
         kanjiDist: ["太変(な)", "大恋(な)", "天変(な)"], hiraDist: ["だいへん", "たいべん", "ていへん"], meaningDist: ["Mudah", "Menyenangkan", "Santai"],
         exJp: "日本語の授業は、きびしくて大変でした。", exRead: "にほんごのじゅぎょうは、きびしくてたいへんでした。", exId: "Kelas bahasa Jepang ketat dan berat.",
         tip: "大 dibaca たい (tanpa dakuten), 変 dibaca へん." },
-      { bab: 17, kanji: "困る", hira: "こまる", romaji: "komaru", typeKeys: "k-o-m-a-r-u", meaning: "Kesulitan / Bingung / Repot",
+      { bab: "9-a22", kanji: "困る", hira: "こまる", romaji: "komaru", typeKeys: "k-o-m-a-r-u", meaning: "Kesulitan / Bingung / Repot",
         kanjiDist: ["因る", "固る", "回まる"], hiraDist: ["ごまる", "こめる", "とまる"], meaningDist: ["Senang", "Tenang", "Mengerti"],
         exJp: "何か問題や困ったことはありませんか？", exRead: "なにかもんだいやこまったことはありませんか？", exId: "Apakah ada masalah atau kesulitan?",
         tip: "Pohon (木) terkurung di dalam kotak = 困る (kesulitan)." },
-      { bab: 17, kanji: "違う", hira: "ちがう", romaji: "chigau", typeKeys: "c-h-i-g-a-u", meaning: "Berbeda / Salah",
+      { bab: "9-a22", kanji: "違う", hira: "ちがう", romaji: "chigau", typeKeys: "c-h-i-g-a-u", meaning: "Berbeda / Salah",
         kanjiDist: ["違え", "通う", "這う"], hiraDist: ["ちかう", "じがう", "かがう"], meaningDist: ["Sama", "Benar", "Mirip"],
         exJp: "日本で仕事を始めたとき、文化が違って、苦労しました。", exRead: "にほんではたらきはじめたとき、ぶんかがちがって、くろうしました。", exId: "Saat mulai bekerja di Jepang, budayanya berbeda sehingga saya bersusah payah.",
         tip: "Pakai dakuten が (ちがう), bukan ちかう." },
-      { bab: 17, kanji: "慣れる", hira: "なれる", romaji: "nareru", typeKeys: "n-a-r-e-r-u", meaning: "Terbiasa",
-        kanjiDist: ["貫れる", "惜れる", "慢れる"], hiraDist: ["なる", "ぬれる", "なげる"], meaningDist: ["Lelah", "Terkejut", "Bosanan"],
+      { bab: "9-a22", kanji: "慣れる", hira: "なれる", romaji: "nareru", typeKeys: "n-a-r-e-r-u", meaning: "Terbiasa",
+        kanjiDist: ["貫れる", "惜れる", "慢れる"], hiraDist: ["なる", "ぬれる", "なげる"], meaningDist: ["Lelah", "Terkejut", "Bosan"],
         exJp: "日本の生活には、もう慣れましたか？", exRead: "にほんのせいかつには、もうなれましたか？", exId: "Apakah kamu sudah terbiasa dengan kehidupan di Jepang?",
         tip: "Ada radikal hati (忄) di kiri = terbiasa di hati (慣れる)." },
-      { bab: 17, kanji: "増える", hira: "ふえる", romaji: "fueru", typeKeys: "f-u-e-r-u", meaning: "Bertambah",
+      { bab: "9-a22", kanji: "増える", hira: "ふえる", romaji: "fueru", typeKeys: "f-u-e-r-u", meaning: "Bertambah",
         kanjiDist: ["憎える", "贈える", "層える"], hiraDist: ["ふやす", "へえる", "おえる"], meaningDist: ["Berkurang", "Hilang", "Menurun"],
         exJp: "最近、友だちが増えました。", exRead: "さいきん、ともだちがふえました。", exId: "Akhir-akhir ini, teman saya bertambah.",
         tip: "Radikal tanah (土) di kiri = bertambah (増える). Jangan tertukar dengan 減る (berkurang)." },
-      { bab: 17, kanji: "笑う", hira: "わらう", romaji: "warau", typeKeys: "w-a-r-a-u", meaning: "Tertawa / Tersenyum",
+      { bab: "9-a22", kanji: "笑う", hira: "わらう", romaji: "warau", typeKeys: "w-a-r-a-u", meaning: "Tertawa / Tersenyum",
         kanjiDist: ["咲う", "等う", "答う"], hiraDist: ["なく", "おらう", "わなう"], meaningDist: ["Menangis", "Marah", "Terkejut"],
         exJp: "ドラマを見て、たくさん笑いました。", exRead: "ドラマをみて、たくさんわらいました。", exId: "Sambil menonton drama, saya banyak tertawa.",
         tip: "Di atas ada bambu (⺮), bawahnya 夭 = 笑う (わらう)." },
-      { bab: 17, kanji: "苦労する", hira: "くろうする", romaji: "kurou suru", typeKeys: "k-u-r-o-u-s-u-r-u", meaning: "Bersusah payah / Berjuang keras",
+      { bab: "9-a22", kanji: "苦労する", hira: "くろうする", romaji: "kurou suru", typeKeys: "k-u-r-o-u-s-u-r-u", meaning: "Bersusah payah / Berjuang keras",
         kanjiDist: ["苦労すゐ", "若労する", "古労する"], hiraDist: ["くろする", "ぐろうする", "くろうじる"], meaningDist: ["Beristirahat", "Bersenang-senang", "Menyerah"],
         exJp: "文化が違って、苦労しました。", exRead: "ぶんかがちがって、くろうしました。", exId: "Karena budayanya berbeda, saya bersusah payah.",
         tip: "苦 = く (pahit), 労 = ろう (panjang!)." },
 
-      // === BAB 18 (10 Kosakata) ===
-      { bab: 18, kanji: "希望", hira: "きぼう", romaji: "kibou", typeKeys: "k-i-b-o-u", meaning: "Harapan / Keinginan",
+      // === BAB 10 A2.2 (10 Kosakata) ===
+      { bab: "10-a22", kanji: "希望", hira: "きぼう", romaji: "kibou", typeKeys: "k-i-b-o-u", meaning: "Harapan / Keinginan",
         kanjiDist: ["布望", "希忘", "希忙"], hiraDist: ["きぼ", "ぎぼう", "きぽう"], meaningDist: ["Ketakutan", "Kenangan", "Kewajiban"],
         exJp: "将来の夢や希望は何ですか？", exRead: "しょうらいのゆめやきぼうはなんですか？", exId: "Apa mimpi dan harapanmu di masa depan?",
         tip: "希 = き, 望 = ぼう (panjang pakai う)." },
-      { bab: 18, kanji: "募集", hira: "ぼしゅう", romaji: "boshuu", typeKeys: "b-o-s-h-u-u", meaning: "Lowongan / Rekrutmen / Pendaftaran",
+      { bab: "10-a22", kanji: "募集", hira: "ぼしゅう", romaji: "boshuu", typeKeys: "b-o-s-h-u-u", meaning: "Lowongan / Rekrutmen / Pendaftaran",
         kanjiDist: ["幕集", "暮集", "募焦"], hiraDist: ["ぼしゅ", "ほしゅう", "ぼじゅう"], meaningDist: ["Pengumuman libur", "Laporan", "Peraturan"],
         exJp: "仕事の募集の情報は、こちらを見てください。", exRead: "しごとのぼしゅうのじょうほうは、こちらをみてください。", exId: "Untuk informasi lowongan kerja, silakan lihat di sini.",
         tip: "ぼ pendek (pakai dakuten), しゅう panjang!" },
-      { bab: 18, kanji: "特に", hira: "とくに", romaji: "tokuni", typeKeys: "t-o-k-u-n-i", meaning: "Terutama / Khususnya",
+      { bab: "10-a22", kanji: "特に", hira: "とくに", romaji: "tokuni", typeKeys: "t-o-k-u-n-i", meaning: "Terutama / Khususnya",
         kanjiDist: ["持に", "待に", "時に"], hiraDist: ["どくに", "ときに", "とくの"], meaningDist: ["Biasanya", "Terkadang", "Hampir tidak"],
         exJp: "特に外国語の勉強をがんばっています。", exRead: "とくにがいこくごのべんきょうをがんばっています。", exId: "Terutama saya berjuang keras belajar bahasa asing.",
         tip: "Radikal sapi (牜) di kiri = 特 (とく / khusus)." },
-      { bab: 18, kanji: "住む", hira: "すむ", romaji: "sumu", typeKeys: "s-u-m-u", meaning: "Tinggal (menetap)",
+      { bab: "10-a22", kanji: "住む", hira: "すむ", romaji: "sumu", typeKeys: "s-u-m-u", meaning: "Tinggal (menetap)",
         kanjiDist: ["往む", "注む", "柱む"], hiraDist: ["じゅうむ", "ずむ", "すめ"], meaningDist: ["Pindah", "Bepergian", "Bekerja"],
         exJp: "いつか海の近くに住みたいです。", exRead: "つかうみのちかくにすみたいです。", exId: "Suatu saat saya ingin tinggal di dekat laut.",
         tip: "Orang (亻) + 主 = 住む (すむ / tinggal)." },
-      { bab: 18, kanji: "建てる", hira: "たてる", romaji: "tateru", typeKeys: "t-a-t-e-r-u", meaning: "Membangun (rumah/gedung)",
+      { bab: "10-a22", kanji: "建てる", hira: "たてる", romaji: "tateru", typeKeys: "t-a-t-e-r-u", meaning: "Membangun (rumah/gedung)",
         kanjiDist: ["健てる", "律てる", "鍵てる"], hiraDist: ["だてる", "たて", "たべる"], meaningDist: ["Merobohkan", "Menyewa", "Membersihkan"],
         exJp: "家族のために、大きな家を建てたいと思います。", exRead: "かぞくのために、おおきないえをたてたいとおもいます。", exId: "Demi keluarga, saya ingin membangun rumah yang besar.",
         tip: "建てる = membangun gedung (pakai 廴)." },
-      { bab: 18, kanji: "続ける", hira: "つづける", romaji: "tsuzukeru", typeKeys: "t-s-u-z-u-k-e-r-u", meaning: "Melanjutkan / Meneruskan",
+      { bab: "10-a22", kanji: "続ける", hira: "つづける", romaji: "tsuzukeru", typeKeys: "t-s-u-z-u-k-e-r-u", meaning: "Melanjutkan / Meneruskan",
         kanjiDist: ["読ける", "統ける", "絶ける"], hiraDist: ["つずける", "つつけ", "つづる"], meaningDist: ["Berhenti", "Memulai", "Menunda"],
         exJp: "卒業したあとも、日本語の勉強は続けたほうがいいですよ。", exRead: "そつぎょうしたあとも、にほんごのべんきょうはつづけたほうがいいですよ。", exId: "Setelah lulus pun, sebaiknya terus melanjutkan belajar bahasa Jepang.",
         tip: "Perhatikan ejaan hiragana: つづける (pakai づ, bukan ず)." },
-      { bab: 18, kanji: "考える", hira: "かんがえる", romaji: "kangaeru", typeKeys: "k-a-n-n-g-a-e-r-u", meaning: "Berpikir / Memikirkan",
+      { bab: "10-a22", kanji: "考える", hira: "かんがえる", romaji: "kangaeru", typeKeys: "k-a-n-n-g-a-e-r-u", meaning: "Berpikir / Memikirkan",
         kanjiDist: ["孝える", "老える", "教える"], hiraDist: ["かんかえる", "かんがえ", "おしえる"], meaningDist: ["Melupakan", "Mengajar", "Meminta"],
         exJp: "人の役に立つ仕事がしたいと考えています。", exRead: "ひとのやくにたつしごとがしたいとかんがえています。", exId: "Saya berpikir ingin melakukan pekerjaan yang bermanfaat bagi orang lain.",
         tip: "かんがえる (pakai dakuten が). Jangan tertukar dengan 教える." },
-      { bab: 18, kanji: "役に立つ", hira: "やくにたつ", romaji: "yakunitatsu", typeKeys: "y-a-k-u-n-i-t-a-t-s-u", meaning: "Bermanfaat / Berguna",
+      { bab: "10-a22", kanji: "役に立つ", hira: "やくにたつ", romaji: "yakunitatsu", typeKeys: "y-a-k-u-n-i-t-a-t-s-u", meaning: "Bermanfaat / Berguna",
         kanjiDist: ["投に立つ", "役に泣つ", "役に立っ"], hiraDist: ["やくにだつ", "えきにたつ", "やくにたづ"], meaningDist: ["Berbahaya", "Merepotkan", "Membosankan"],
         exJp: "人の役に立つ仕事がしたいです。", exRead: "ひとのやくにたつしごとがしたいです。", exId: "Saya ingin pekerjaan yang bermanfaat bagi orang lain.",
         tip: "Dibaca やくにたつ (tanpa dakuten di た)." },
-      { bab: 18, kanji: "卒業する", hira: "そつぎょうする", romaji: "sotsugyou suru", typeKeys: "s-o-t-s-u-g-y-o-u-s-u-r-u", meaning: "Lulus (sekolah/kuliah)",
+      { bab: "10-a22", kanji: "卒業する", hira: "そつぎょうする", romaji: "sotsugyou suru", typeKeys: "s-o-t-s-u-g-y-o-u-s-u-r-u", meaning: "Lulus (sekolah/kuliah)",
         kanjiDist: ["率業する", "卒養する", "砕業する"], hiraDist: ["そつぎょする", "ぞつぎょうする", "そつきょうする"], meaningDist: ["Masuk sekolah", "Mengundurkan diri", "Mendaftar"],
         exJp: "卒業したあとも、勉強を続けます。", exRead: "そつぎょうしたあとも、べんきょうをつづけます。", exId: "Setelah lulus pun, saya akan terus belajar.",
         tip: "卒 = そつ, 業 = ぎょう (panjang!)." },
-      { bab: 18, kanji: "留学する", hira: "りゅうがくする", romaji: "ryuugaku suru", typeKeys: "r-y-u-u-g-a-k-u-s-u-r-u", meaning: "Belajar ke luar negeri",
+      { bab: "10-a22", kanji: "留学する", hira: "りゅうがくする", romaji: "ryuugaku suru", typeKeys: "r-y-u-u-g-a-k-u-s-u-r-u", meaning: "Belajar ke luar negeri",
         kanjiDist: ["貿学する", "留覚する", "流学する"], hiraDist: ["りゅがくする", "りゅうかくする", "るうがくする"], meaningDist: ["Berwisata", "Bekerja di luar negeri", "Pindah rumah"],
         exJp: "留学するために、外国語の勉強をがんばっています。", exRead: "りゅうがくするために、がいこくごのべんきょうをがんばっています。", exId: "Untuk belajar ke luar negeri, saya berjuang keras belajar bahasa asing.",
         tip: "留 = りゅう (panjang!), 学 = がく (pakai dakuten が)." }
@@ -655,7 +663,7 @@
       return a;
     }
 
-    let selectedBabs = new Set([16, 17, 18]);
+    let selectedBabs = new Set(BAB_ORDER);
     let currentMode = "mixed";
     let questions = [];
     let qIndex = 0;
@@ -667,6 +675,11 @@
 
     function getFilteredData() {
       return KANJI_DATA.filter(item => selectedBabs.has(item.bab));
+    }
+
+    function getSelectedLabel() {
+      if (selectedBabs.size === BAB_ORDER.length) return "Semua Bab";
+      return BAB_ORDER.filter(b => selectedBabs.has(b)).map(b => BAB_LABELS[b]).join(" + ");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -705,28 +718,28 @@
       const btnNext = document.getElementById("btnNext");
 
       function updateBabUI() {
-        const isAll = selectedBabs.size === 3;
+        const isAll = selectedBabs.size === BAB_ORDER.length;
         btnBabAll.classList.toggle("active", isAll);
         babBtns.forEach(btn => {
-          const b = Number(btn.dataset.bab);
+          const b = btn.dataset.bab;
           btn.classList.toggle("active", !isAll && selectedBabs.has(b));
         });
         const list = getFilteredData();
-        const label = isAll ? "Semua Bab" : `Bab ${Array.from(selectedBabs).sort((a,b)=>a-b).join(" + ")}`;
+        const label = getSelectedLabel();
         babSummary.textContent = `Aktif: ${label} • Total ${list.length} kosakata`;
         modeMixedTitle.textContent = `🔥 Campuran Sulit (${list.length} Soal)`;
         headerPill.textContent = `${list.length} Kosakata • ${isAll ? "3 Bab" : label}`;
       }
 
       btnBabAll.addEventListener("click", () => {
-        selectedBabs = new Set([16, 17, 18]);
+        selectedBabs = new Set(BAB_ORDER);
         updateBabUI();
       });
 
       babBtns.forEach(btn => {
         btn.addEventListener("click", () => {
-          const b = Number(btn.dataset.bab);
-          if (selectedBabs.size === 3) {
+          const b = btn.dataset.bab;
+          if (selectedBabs.size === BAB_ORDER.length) {
             selectedBabs = new Set([b]);
           } else if (selectedBabs.has(b)) {
             if (selectedBabs.size > 1) selectedBabs.delete(b);
@@ -772,7 +785,7 @@
         progressText.textContent = `Soal ${qIndex + 1} dari ${total}`;
         scoreText.textContent = `Benar: ${correctCount} • Salah: ${wrongCount}`;
         progressFill.style.width = `${(qIndex / total) * 100}%`;
-        qBabTag.textContent = `Bab ${item.bab}`;
+        qBabTag.textContent = BAB_LABELS[item.bab] || item.bab;
 
         feedbackBox.className = "feedback";
         btnNext.style.display = "none";
@@ -888,8 +901,7 @@
         } else {
           const total = questions.length;
           const pct = Math.round((correctCount / total) * 100);
-          const isAll = selectedBabs.size === 3;
-          const label = isAll ? "Semua Bab (16–18)" : `Bab ${Array.from(selectedBabs).sort((a,b)=>a-b).join(" + ")}`;
+          const label = getSelectedLabel();
           document.getElementById("resultBabLabel").textContent = `HASIL • ${label.toUpperCase()}`;
           document.getElementById("finalPct").textContent = `${pct}%`;
           document.getElementById("statTotal").textContent = total;
@@ -914,7 +926,7 @@
       function renderFlashcard() {
         const item = activeStudyList[fcIndex];
         document.getElementById("fcCount").textContent = `Kartu ${fcIndex + 1} dari ${activeStudyList.length}`;
-        document.getElementById("fcBabPill").textContent = `Bab ${item.bab}`;
+        document.getElementById("fcBabPill").textContent = BAB_LABELS[item.bab] || item.bab;
         document.getElementById("fcKanji").textContent = item.kanji;
         document.getElementById("fcHira").textContent = item.hira;
         document.getElementById("fcRomaji").textContent = `${item.romaji} • ketik: ${item.typeKeys}`;
