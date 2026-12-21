@@ -20,6 +20,9 @@
       --err: #b91c1c;
       --err-bg: #fef2f2;
       --err-border: #fca5a5;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn: #c2410c;
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
       --radius: 18px;
     }
@@ -104,27 +107,58 @@
     }
     .bab-summary { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; font-weight: 600; }
 
-    .mode-list { display: flex; flex-direction: column; gap: 10px; }
+    /* High Score Box */
+    .best-score-bar {
+      background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700;
+      text-align: center; margin-bottom: 12px;
+    }
+
+    .mode-section-label { font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 8px; }
+    .mode-list { display: flex; flex-direction: column; gap: 9px; }
     .mode-btn {
       width: 100%; text-align: left; background: #fff;
       border: 1.5px solid var(--border); border-radius: 14px;
-      padding: 13px 15px; cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+      padding: 12px 14px; cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+      position: relative;
     }
-    .mode-btn:hover { border-color: var(--primary); background: #f8faff; transform: translateY(-1px); }
-    .mode-btn.featured { border-color: #818cf8; background: var(--primary-soft); }
-    .mode-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
-    .mode-sub { font-size: 12.5px; color: var(--muted); }
+    .mode-btn:hover { border-color: #818cf8; background: #f8faff; }
+    .mode-btn.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.16);
+    }
+    .mode-btn.selected::after {
+      content: "Dipilih ✓";
+      position: absolute; top: 12px; right: 14px;
+      font-size: 11px; font-weight: 800; color: var(--primary);
+      background: #fff; border: 1px solid #c7d2fe; padding: 2px 8px; border-radius: 999px;
+    }
+    .mode-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px; padding-right: 72px; }
+    .mode-sub { font-size: 12px; color: var(--muted); }
 
     .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn {
       flex: 1; min-width: 130px; border: none; border-radius: 12px;
-      padding: 12px 16px; font-size: 14px; font-weight: 700;
+      padding: 13px 16px; font-size: 14.5px; font-weight: 700;
       cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25); }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn-border); }
+    .btn-warn:hover { background: #ffedd5; }
     .btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
     .btn-secondary:hover { background: #e2e8f0; }
+
+    /* Audio Button */
+    .audio-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid #cbd5e1; color: #0f172a;
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; margin-top: 8px;
+      transition: all 0.15s ease;
+    }
+    .audio-btn:hover { background: #f1f5f9; border-color: var(--primary); color: var(--primary); }
 
     /* Quiz screen */
     .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px; gap: 8px; }
@@ -140,6 +174,7 @@
       padding: 4px 10px; border-radius: 999px;
     }
     .q-badge.bab-tag { background: #e0e7ff; color: #3730a3; }
+    .q-badge.retry-tag { background: var(--warn-bg); color: var(--warn); }
     .q-instruction { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
     .q-main { font-size: 38px; font-weight: 800; color: #0f172a; line-height: 1.25; word-break: break-word; }
     .q-main.text-mode { font-size: 24px; }
@@ -191,8 +226,12 @@
     /* Result Screen */
     .result-box { text-align: center; padding: 10px 0; }
     .result-score { font-size: 48px; font-weight: 800; color: var(--primary); line-height: 1.1; }
-    .result-sub { font-size: 15px; color: var(--muted); margin: 6px 0 16px; }
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .result-sub { font-size: 15px; color: var(--muted); margin: 6px 0 12px; }
+    .best-record {
+      display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+      border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; margin-bottom: 14px;
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; }
     .stat-num { font-size: 20px; font-weight: 800; color: #0f172a; }
     .stat-lbl { font-size: 12px; color: var(--muted); }
@@ -200,13 +239,13 @@
     /* Flashcard screen */
     .flashcard {
       background: #f8fafc; border: 2px solid #c7d2fe; border-radius: 18px;
-      padding: 28px 18px; text-align: center; cursor: pointer; min-height: 230px;
+      padding: 28px 18px; text-align: center; cursor: pointer; min-height: 240px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
       transition: background 0.15s ease;
     }
     .flashcard:hover { background: #eef2ff; }
     .fc-kanji { font-size: 44px; font-weight: 800; color: #0f172a; }
-    .fc-back { display: none; flex-direction: column; gap: 4px; margin-top: 6px; }
+    .fc-back { display: none; flex-direction: column; gap: 4px; margin-top: 6px; align-items: center; }
     .flashcard.flipped .fc-back { display: flex; }
     .fc-hira { font-size: 20px; font-weight: 700; color: var(--primary); }
     .fc-romaji { font-size: 14px; color: #475569; }
@@ -241,7 +280,7 @@
 
         <h1 class="hero-title">Kuis Kanji A2.1 &amp; A2.2</h1>
         <p class="hero-desc">
-          Tanpa hint furigana &amp; romaji di dalam soal! Pilih bab yang mau kamu hafalkan (bisa 1, 2, atau semua bab sekaligus).
+          Pilih bab &amp; mode latihan, lalu ketuk tombol <strong>Lanjut / Mulai Kuis</strong> di bawah.
         </p>
 
         <!-- Instagram Credit Badge -->
@@ -258,7 +297,7 @@
 
         <!-- Bab Filter -->
         <div class="bab-box">
-          <div class="bab-label">📚 Pilih Bab (Bisa Gabung 1, 2, atau 3 Bab)</div>
+          <div class="bab-label">📚 1. Pilih Bab (Bisa Gabung 1, 2, atau 3 Bab)</div>
           <div class="bab-grid">
             <button type="button" class="bab-btn active" data-bab="all" id="btnBabAll">✨ Semua Bab (39)</button>
             <button type="button" class="bab-btn" data-bab="9-10-a21">Bab 9&amp;10 A2.1 (19)</button>
@@ -268,35 +307,41 @@
           <div class="bab-summary" id="babSummary">Aktif: Semua Bab • Total 39 kosakata</div>
         </div>
 
+        <div class="best-score-bar" id="bestScoreBar">🏆 Skor Terbaik: Belum ada riwayat</div>
+
+        <div class="mode-section-label">🎯 2. Pilih Mode Kuis (Tidak langsung mulai):</div>
         <div class="mode-list">
-          <button class="mode-btn featured" data-mode="mixed">
-            <div class="mode-title" id="modeMixedTitle">🔥 Campuran Sulit (39 Soal)</div>
-            <div class="mode-sub">Menggabungkan Kanji Mirip, Furigana Mirip, Tebak Arti &amp; Ketik Furigana</div>
+          <button type="button" class="mode-btn selected" data-mode="typing">
+            <div class="mode-title">1. ⌨️ Ketik Furigana (Hiragana/Romaji)</div>
+            <div class="mode-sub">Isian ketik lengkap dengan Live Preview Romaji → Hiragana</div>
           </button>
 
-          <button class="mode-btn" data-mode="furigana">
-            <div class="mode-title">🎯 Fokus Tebak Furigana (Mirip &amp; Sulit)</div>
-            <div class="mode-sub">Tebak Hiragana dari Kanji polos dengan 4 pengecoh sangat mirip</div>
-          </button>
-
-          <button class="mode-btn" data-mode="kanji">
-            <div class="mode-title">🔍 Fokus Kanji Mirip (Tanpa Hint)</div>
+          <button type="button" class="mode-btn" data-mode="kanji">
+            <div class="mode-title">2. 🔍 Kanji Mirip (Tanpa Hint)</div>
             <div class="mode-sub">Pilih Kanji dari arti bahasa Indonesia saja (tanpa furigana/romaji)</div>
           </button>
 
-          <button class="mode-btn" data-mode="meaning">
-            <div class="mode-title">🧠 Fokus Tebak Arti Sulit (Tanpa Hint)</div>
-            <div class="mode-sub">Tebak arti dari Kanji polos dengan pengecoh nuansa mirip</div>
+          <button type="button" class="mode-btn" data-mode="mixed">
+            <div class="mode-title" id="modeMixedTitle">3. 🔥 Campuran Sulit (39 Soal)</div>
+            <div class="mode-sub">Menggabungkan Ketik Hiragana, Kanji Mirip, Furigana &amp; Tebak Arti</div>
           </button>
 
-          <button class="mode-btn" data-mode="typing">
-            <div class="mode-title">⌨️ Fokus Ketik Furigana (Hiragana/Romaji)</div>
-            <div class="mode-sub">Isian ketik lengkap dengan Live Preview Romaji → Hiragana</div>
+          <button type="button" class="mode-btn" data-mode="furigana">
+            <div class="mode-title">4. 🎯 Tebak Furigana (Mirip &amp; Sulit)</div>
+            <div class="mode-sub">Tebak Hiragana dari Kanji polos dengan 4 pengecoh sangat mirip</div>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="meaning">
+            <div class="mode-title">5. 🧠 Tebak Arti Sulit (Tanpa Hint)</div>
+            <div class="mode-sub">Tebak arti dari Kanji polos dengan pengecoh nuansa mirip</div>
           </button>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-secondary" id="btnOpenStudy">📚 Pelajari Flashcard Bab Terpilih</button>
+          <button type="button" class="btn btn-primary" id="btnStartQuiz">Lanjut / Mulai Kuis →</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="btnOpenStudy">📚 Pelajari Flashcard Bab Terpilih</button>
         </div>
       </section>
 
@@ -314,6 +359,7 @@
           <div class="q-badges">
             <span class="q-badge" id="qBadge">PILIHAN GANDA</span>
             <span class="q-badge bab-tag" id="qBabTag">Bab 9&amp;10 A2.1</span>
+            <span class="q-badge retry-tag" id="qRetryTag" style="display:none;">ULANGI SALAH</span>
           </div>
           <div class="q-instruction" id="qInstruction">Pilih jawaban yang benar:</div>
           <div class="q-main" id="qMain">高校</div>
@@ -340,6 +386,7 @@
         <div id="feedbackBox" class="feedback">
           <div class="fb-title" id="fbTitle"></div>
           <div class="fb-detail" id="fbDetail"></div>
+          <button type="button" class="audio-btn" id="btnSpeakFeedback">🔊 Dengar Pengucapan</button>
           <div class="fb-example" id="fbExample"></div>
           <div class="fb-tip" id="fbTip"></div>
         </div>
@@ -356,6 +403,7 @@
           <div class="q-badge" id="resultBabLabel">RINGKASAN HASIL</div>
           <div class="result-score" id="finalPct">100%</div>
           <div class="result-sub" id="finalMsg">Mantap! Terus berlatih.</div>
+          <div class="best-record" id="resultBestBadge">🏆 Rekor Terbaik: 100%</div>
 
           <div class="stat-grid">
             <div class="stat-item">
@@ -384,7 +432,10 @@
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" id="btnRetry">🔄 Ulangi Kuis</button>
+            <button type="button" class="btn btn-warn" id="btnRetryWrong" style="display:none;">🔁 Ulangi Soal yang Salah (0)</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnRetry">🔄 Ulangi Semua</button>
             <button type="button" class="btn btn-secondary" id="btnResultStudy">📚 Flashcard</button>
             <button type="button" class="btn btn-secondary" id="btnResultHome">← Menu Utama</button>
           </div>
@@ -403,6 +454,7 @@
           <div class="fc-back">
             <div class="fc-hira" id="fcHira">こうこう</div>
             <div class="fc-romaji" id="fcRomaji">koukou • ketik: koukou</div>
+            <button type="button" class="audio-btn" id="btnSpeakFc">🔊 Dengar Suara</button>
             <div class="fc-meaning" id="fcMeaning">SMA</div>
             <div class="fc-note" id="fcExample"></div>
           </div>
@@ -419,7 +471,7 @@
     </main>
 
     <div class="footer-note">
-      100% Offline • Tanpa Library Eksternal • Tekan <strong>Enter</strong> untuk lanjut setelah menjawab
+      100% Offline • Suara Web Speech API • Skor Tersimpan Otomatis • Tekan <strong>Enter</strong> untuk lanjut
     </div>
   </div>
 
@@ -568,7 +620,7 @@
         tip: "Radikal sapi (牜) di kiri = 特 (とく / khusus)." },
       { bab: "10-a22", kanji: "住む", hira: "すむ", romaji: "sumu", typeKeys: "s-u-m-u", meaning: "Tinggal (menetap)",
         kanjiDist: ["往む", "注む", "柱む"], hiraDist: ["じゅうむ", "ずむ", "すめ"], meaningDist: ["Pindah", "Bepergian", "Bekerja"],
-        exJp: "いつか海の近くに住みたいです。", exRead: "つかうみのちかくにすみたいです。", exId: "Suatu saat saya ingin tinggal di dekat laut.",
+        exJp: "いつか海の近くに住みたいです。", exRead: "いつかうみのちかくにすみたいです。", exId: "Suatu saat saya ingin tinggal di dekat laut.",
         tip: "Orang (亻) + 主 = 住む (すむ / tinggal)." },
       { bab: "10-a22", kanji: "建てる", hira: "たてる", romaji: "tateru", typeKeys: "t-a-t-e-r-u", meaning: "Membangun (rumah/gedung)",
         kanjiDist: ["健てる", "律てる", "鍵てる"], hiraDist: ["だてる", "たて", "たべる"], meaningDist: ["Merobohkan", "Menyewa", "Membersihkan"],
@@ -663,9 +715,20 @@
       return a;
     }
 
+    function speakJapanese(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
     let selectedBabs = new Set(BAB_ORDER);
-    let currentMode = "mixed";
+    let selectedMode = "typing";
     let questions = [];
+    let wrongItems = [];
+    let isRetryRound = false;
     let qIndex = 0;
     let correctCount = 0;
     let wrongCount = 0;
@@ -682,6 +745,26 @@
       return BAB_ORDER.filter(b => selectedBabs.has(b)).map(b => BAB_LABELS[b]).join(" + ");
     }
 
+    function getStorageKey() {
+      const bKey = BAB_ORDER.filter(b => selectedBabs.has(b)).join("_");
+      return `kanji_best_${bKey}_${selectedMode}`;
+    }
+
+    function getBestScore() {
+      const v = localStorage.getItem(getStorageKey());
+      return v === null ? null : Number(v);
+    }
+
+    function saveBestScore(pct) {
+      const key = getStorageKey();
+      const prev = getBestScore();
+      if (prev === null || pct > prev) {
+        localStorage.setItem(key, String(pct));
+        return pct;
+      }
+      return prev;
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const screens = {
         start: document.getElementById("startScreen"),
@@ -692,15 +775,19 @@
 
       const headerPill = document.getElementById("headerPill");
       const babSummary = document.getElementById("babSummary");
+      const bestScoreBar = document.getElementById("bestScoreBar");
       const modeMixedTitle = document.getElementById("modeMixedTitle");
       const btnBabAll = document.getElementById("btnBabAll");
       const babBtns = document.querySelectorAll(".bab-btn[data-bab]:not([data-bab='all'])");
+      const modeBtns = document.querySelectorAll(".mode-btn");
+      const btnStartQuiz = document.getElementById("btnStartQuiz");
 
       const progressText = document.getElementById("progressText");
       const scoreText = document.getElementById("scoreText");
       const progressFill = document.getElementById("progressFill");
       const qBadge = document.getElementById("qBadge");
       const qBabTag = document.getElementById("qBabTag");
+      const qRetryTag = document.getElementById("qRetryTag");
       const qInstruction = document.getElementById("qInstruction");
       const qMain = document.getElementById("qMain");
       const optionsContainer = document.getElementById("optionsContainer");
@@ -715,7 +802,16 @@
       const fbDetail = document.getElementById("fbDetail");
       const fbExample = document.getElementById("fbExample");
       const fbTip = document.getElementById("fbTip");
+      const btnSpeakFeedback = document.getElementById("btnSpeakFeedback");
       const btnNext = document.getElementById("btnNext");
+      const btnRetryWrong = document.getElementById("btnRetryWrong");
+
+      function updateBestBar() {
+        const best = getBestScore();
+        bestScoreBar.textContent = best === null
+          ? "🏆 Skor Terbaik (kombinasi ini): Belum ada riwayat"
+          : `🏆 Skor Terbaik (kombinasi ini): ${best}%`;
+      }
 
       function updateBabUI() {
         const isAll = selectedBabs.size === BAB_ORDER.length;
@@ -727,8 +823,9 @@
         const list = getFilteredData();
         const label = getSelectedLabel();
         babSummary.textContent = `Aktif: ${label} • Total ${list.length} kosakata`;
-        modeMixedTitle.textContent = `🔥 Campuran Sulit (${list.length} Soal)`;
+        modeMixedTitle.textContent = `3. 🔥 Campuran Sulit (${list.length} Soal)`;
         headerPill.textContent = `${list.length} Kosakata • ${isAll ? "3 Bab" : label}`;
+        updateBestBar();
       }
 
       btnBabAll.addEventListener("click", () => {
@@ -750,26 +847,37 @@
         });
       });
 
+      modeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedMode = btn.dataset.mode;
+          modeBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateBestBar();
+        });
+      });
+
       function showScreen(name) {
         Object.values(screens).forEach(el => el.classList.remove("active"));
         screens[name].classList.add("active");
         if (name === "start") updateBabUI();
-        else if (name === "quiz") headerPill.textContent = "Mode Kuis Aktif";
+        else if (name === "quiz") headerPill.textContent = isRetryRound ? "Ulangi Salah" : "Mode Kuis Aktif";
         else if (name === "study") headerPill.textContent = "Mode Flashcard";
       }
 
-      function buildQuestions(mode) {
-        const items = shuffle(getFilteredData());
-        const mixedTypes = ["furigana", "kanji", "meaning", "typing"];
+      function buildQuestions(sourceList, mode) {
+        const items = shuffle(sourceList);
+        const mixedTypes = ["typing", "kanji", "furigana", "meaning"];
         return items.map((item, idx) => ({
           item,
           type: mode === "mixed" ? mixedTypes[idx % mixedTypes.length] : mode
         }));
       }
 
-      function startQuiz(mode) {
-        currentMode = mode;
-        questions = buildQuestions(mode);
+      function startQuiz(retryOnly = false) {
+        isRetryRound = retryOnly;
+        const sourceList = retryOnly ? wrongItems.slice() : getFilteredData();
+        wrongItems = [];
+        questions = buildQuestions(sourceList, selectedMode);
         qIndex = 0;
         correctCount = 0;
         wrongCount = 0;
@@ -786,6 +894,7 @@
         scoreText.textContent = `Benar: ${correctCount} • Salah: ${wrongCount}`;
         progressFill.style.width = `${(qIndex / total) * 100}%`;
         qBabTag.textContent = BAB_LABELS[item.bab] || item.bab;
+        qRetryTag.style.display = isRetryRound ? "inline-block" : "none";
 
         feedbackBox.className = "feedback";
         btnNext.style.display = "none";
@@ -876,8 +985,12 @@
       }
 
       function showFeedback(isCorrect, userAns, rightAns, item) {
-        if (isCorrect) correctCount++;
-        else wrongCount++;
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          wrongItems.push(item);
+        }
 
         scoreText.textContent = `Benar: ${correctCount} • Salah: ${wrongCount}`;
         progressFill.style.width = `${((qIndex + 1) / questions.length) * 100}%`;
@@ -889,6 +1002,8 @@
           : `Jawaban kamu: <strong>${userAns}</strong><br>Jawaban yang benar: <strong>${item.kanji} • ${item.hira} (${item.romaji}) — ${item.meaning}</strong><br>Cara ketik: <code>${item.typeKeys}</code>`;
         fbExample.innerHTML = `Contoh: <strong>${item.exJp}</strong><br>${item.exRead}<br><em>"${item.exId}"</em>`;
         fbTip.textContent = `💡 Tips: ${item.tip}`;
+
+        btnSpeakFeedback.onclick = () => speakJapanese(item.hira);
 
         btnNext.style.display = "inline-block";
         btnNext.textContent = qIndex + 1 < questions.length ? "Soal Berikutnya →" : "Lihat Hasil Akhir →";
@@ -902,15 +1017,33 @@
           const total = questions.length;
           const pct = Math.round((correctCount / total) * 100);
           const label = getSelectedLabel();
-          document.getElementById("resultBabLabel").textContent = `HASIL • ${label.toUpperCase()}`;
+          document.getElementById("resultBabLabel").textContent = isRetryRound
+            ? `HASIL ULANGI SALAH • ${label.toUpperCase()}`
+            : `HASIL • ${label.toUpperCase()}`;
           document.getElementById("finalPct").textContent = `${pct}%`;
           document.getElementById("statTotal").textContent = total;
           document.getElementById("statCorrect").textContent = correctCount;
           document.getElementById("statWrong").textContent = wrongCount;
+
+          if (!isRetryRound) {
+            const best = saveBestScore(pct);
+            document.getElementById("resultBestBadge").textContent = `🏆 Rekor Terbaik: ${best}%`;
+          } else {
+            const prevBest = getBestScore();
+            document.getElementById("resultBestBadge").textContent = prevBest === null ? "✨ Sesi Ulangi Salah" : `🏆 Rekor Terbaik Utama: ${prevBest}%`;
+          }
+
+          if (wrongItems.length > 0) {
+            btnRetryWrong.style.display = "inline-block";
+            btnRetryWrong.textContent = `🔁 Ulangi Soal yang Salah (${wrongItems.length})`;
+          } else {
+            btnRetryWrong.style.display = "none";
+          }
+
           document.getElementById("finalMsg").textContent =
             pct === 100 ? `Sempurna! Semua ${total} Kanji dikuasai.` :
             pct >= 80 ? "Keren banget! Tinggal sedikit lagi menuju 100%." :
-            pct >= 60 ? "Lumayan! Yuk ulangi yang masih mengecoh." :
+            pct >= 60 ? "Lumayan! Yuk ulangi yang masih salah." :
             "Semangat! Coba buka Flashcard lalu ulangi lagi.";
           showScreen("result");
         }
@@ -933,11 +1066,14 @@
         document.getElementById("fcMeaning").textContent = item.meaning;
         document.getElementById("fcExample").textContent = `${item.exJp} — "${item.exId}"`;
         document.getElementById("flashcard").classList.remove("flipped");
+        document.getElementById("btnSpeakFc").onclick = (e) => {
+          e.stopPropagation();
+          speakJapanese(item.hira);
+        };
       }
 
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.addEventListener("click", () => startQuiz(btn.dataset.mode));
-      });
+      btnStartQuiz.addEventListener("click", () => startQuiz(false));
+      btnRetryWrong.addEventListener("click", () => startQuiz(true));
 
       typeInput.addEventListener("input", () => {
         const val = typeInput.value.trim();
@@ -953,7 +1089,7 @@
 
       document.getElementById("btnBackHome").addEventListener("click", () => showScreen("start"));
       document.getElementById("btnResultHome").addEventListener("click", () => showScreen("start"));
-      document.getElementById("btnRetry").addEventListener("click", () => startQuiz(currentMode));
+      document.getElementById("btnRetry").addEventListener("click", () => startQuiz(false));
       document.getElementById("btnOpenStudy").addEventListener("click", openStudy);
       document.getElementById("btnResultStudy").addEventListener("click", openStudy);
       document.getElementById("btnFcHome").addEventListener("click", () => showScreen("start"));
