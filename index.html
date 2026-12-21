@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuis Kanji Jepang (A2.1 &amp; A2.2 • Audio &amp; Teks Rumpang) - Alif</title>
+  <title>Kuis Kanji Jepang (A2.1 &amp; A2.2 • Audio &amp; Rumpang Sulit) - Alif</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -66,7 +67,7 @@
 
     .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
     .chip {
-      font-size: 13.5px; font-weight: 700; color: var(--primary);
+      font-size: 13px; font-weight: 700; color: var(--primary);
       background: var(--primary-soft); border: 1px solid #c7d2fe;
       padding: 5px 11px; border-radius: 10px;
     }
@@ -154,7 +155,12 @@
     .audio-btn.primary-audio {
       background: var(--primary); border-color: var(--primary); color: #fff;
     }
-    .audio-btn:hover { border-color: var(--primary); }
+    .hint-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f1f5f9; border: 1px dashed #94a3b8; color: #334155;
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; margin-top: 10px;
+    }
 
     .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px; gap: 8px; }
     .score-pill { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
@@ -173,6 +179,10 @@
     .q-instruction { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
     .q-main { font-size: 36px; font-weight: 800; color: #0f172a; line-height: 1.35; word-break: break-word; }
     .q-main.sentence-mode { font-size: 21px; font-weight: 700; line-height: 1.65; }
+    .q-main.hidden-text {
+      font-size: 16px; color: #64748b; background: #e2e8f0;
+      padding: 12px; border-radius: 12px; font-weight: 700;
+    }
     .q-sub-id { font-size: 13px; color: #475569; margin-top: 8px; font-style: italic; }
 
     .options { display: flex; flex-direction: column; gap: 10px; }
@@ -255,9 +265,9 @@
       <!-- START SCREEN -->
       <section class="screen active" id="startScreen">
         <div class="hero-chips">
-          <span class="chip">🎧 Audio Rumpang</span>
-          <span class="chip">📝 Teks Rumpang</span>
-          <span class="chip">1 Kanji = 3 Soal</span>
+          <span class="chip">🎧 Audio Tersembunyi</span>
+          <span class="chip">📝 Rumpang 2 Variasi</span>
+          <span class="chip">Mode Sulit</span>
         </div>
 
         <h1 class="hero-title">Kuis Kanji A2.1 &amp; A2.2</h1>
@@ -282,7 +292,7 @@
             <button type="button" class="bab-btn" data-bab="9-a22">Bab 9 A2.2 (10)</button>
             <button type="button" class="bab-btn" data-bab="10-a22">Bab 10 A2.2 (10)</button>
           </div>
-          <div class="bab-summary" id="babSummary">Aktif: Semua Bab • Total 39 kosakata</div>
+          <div class="bab-summary" id="babSummary">Aktif: Semua Bab • 39 Kanji (78 soal rumpang)</div>
         </div>
 
         <div class="best-score-bar" id="bestScoreBar">🏆 Skor Terbaik: Belum ada riwayat</div>
@@ -290,13 +300,13 @@
         <div class="mode-section-label">🎯 2. Pilih Mode Kuis:</div>
         <div class="mode-list">
           <button type="button" class="mode-btn selected" data-mode="audio_cloze">
-            <div class="mode-title">1. 🎧 Audio Teks Rumpang (ABCD Kanji)</div>
-            <div class="mode-sub">Dengarkan kalimat bahasa Jepang, lalu pilih Kanji wajib yang kosong</div>
+            <div class="mode-title">1. 🎧 Audio Tebak Kanji (Teks Disembunyikan)</div>
+            <div class="mode-sub">Dengarkan audio kalimat saja, tanpa lihat teks (bisa buka hint kalau susah)</div>
           </button>
 
-          <button type="button" class="mode-btn" data-mode="cloze_3x">
-            <div class="mode-title" id="modeClozeTitle">2. 📝 Teks Rumpang 3 Variasi (1 Kanji = 3 Soal)</div>
-            <div class="mode-sub">Setiap 1 Kanji wajib muncul dalam 3 kalimat rumpang berbeda</div>
+          <button type="button" class="mode-btn" data-mode="cloze_2x">
+            <div class="mode-title" id="modeClozeTitle">2. 📝 Teks Rumpang Sulit (1 Kanji = 2 Soal)</div>
+            <div class="mode-sub">Tanpa arti Indonesia langsung (disembunyikan jadi hint)</div>
           </button>
 
           <button type="button" class="mode-btn" data-mode="typing">
@@ -310,8 +320,8 @@
           </button>
 
           <button type="button" class="mode-btn" data-mode="mixed">
-            <div class="mode-title">5. 🔥 Campuran Lengkap (Audio + Rumpang + Ketik)</div>
-            <div class="mode-sub">Menggabungkan semua variasi soal dalam satu sesi</div>
+            <div class="mode-title" id="modeMixedTitle">5. 🔥 Campuran Sulit (1 Kanji = 2 Variasi)</div>
+            <div class="mode-sub">Acak antara Audio Tersembunyi, Teks Rumpang &amp; Ketik Furigana</div>
           </button>
         </div>
 
@@ -344,6 +354,9 @@
           <div class="audio-panel" id="audioPanel">
             <button type="button" class="audio-btn primary-audio" id="btnPlayNormal">🔊 Putar Audio Kalimat</button>
             <button type="button" class="audio-btn" id="btnPlaySlow">🐢 Putar Pelan</button>
+          </div>
+          <div id="hintBtnWrap" style="display:none;">
+            <button type="button" class="hint-btn" id="btnToggleHint">👁️ Buka Teks Hint</button>
           </div>
         </div>
 
@@ -439,153 +452,134 @@
         kanjiDist: ["大学", "高枝", "高検"], tip: "Vokal panjang ganda: こうこう.",
         exJp: "高校のとき、日本語を勉強しました。", exId: "Waktu SMA, saya belajar bahasa Jepang.",
         sents: [
-          { jp: "高校のとき、日本語を勉強しました。", id: "Waktu SMA, saya belajar bahasa Jepang." },
-          { jp: "妹は来年、高校に入ります。", id: "Adik perempuan saya tahun depan masuk SMA." },
-          { jp: "この町の高校はとても大きいです。", id: "SMA di kota ini sangat besar." }
+          { jp: "高校のとき、日本語を勉強しました。", key: "高校", id: "Waktu SMA, saya belajar bahasa Jepang." },
+          { jp: "妹は来年、高校に入ります。", key: "高校", id: "Adik perempuan saya tahun depan masuk SMA." }
         ]},
       { bab: "9-10-a21", kanji: "大学", hira: "だいがく", romaji: "daigaku", meaning: "Universitas",
         kanjiDist: ["高校", "太学", "大覚"], tip: "大 pakai dakuten だ (da) dan 学 pakai が (ga).",
         exJp: "大学で経済を勉強しています。", exId: "Saya belajar ekonomi di universitas.",
         sents: [
-          { jp: "大学で経済を勉強しています。", id: "Saya belajar ekonomi di universitas." },
-          { jp: "姉は東京の大学に通っています。", id: "Kakak perempuan saya kuliah di universitas di Tokyo." },
-          { jp: "高校を卒業して、大学に行きたいです。", id: "Setelah lulus SMA, saya ingin masuk universitas." }
+          { jp: "大学で経済を勉強しています。", key: "大学", id: "Saya belajar ekonomi di universitas." },
+          { jp: "高校を卒業して、大学に行きたいです。", key: "大学", id: "Setelah lulus SMA, saya ingin masuk universitas." }
         ]},
       { bab: "9-10-a21", kanji: "練習", hira: "れんしゅう", romaji: "renshuu", meaning: "Latihan",
         kanjiDist: ["授業", "練羽", "錬習"], tip: "Vokal panjang しゅう (shuu).",
-        exJp: "毎日、漢字を練習します。", exId: "Setiap hari saya latihan Kanji.",
+        exJp: "毎日、漢字の練習をします。", exId: "Setiap hari saya latihan Kanji.",
         sents: [
-          { jp: "毎日、漢字の練習をします。", id: "Setiap hari saya melakukan latihan Kanji." },
-          { jp: "週に二回、会話の練習があります。", id: "Seminggu dua kali ada latihan percakapan." },
-          { jp: "日本語を話す練習をしたいです。", id: "Saya ingin latihan berbicara bahasa Jepang." }
+          { jp: "毎日、漢字の練習をします。", key: "練習", id: "Setiap hari saya melakukan latihan Kanji." },
+          { jp: "週に二回、会話の練習があります。", key: "練習", id: "Seminggu dua kali ada latihan percakapan." }
         ]},
       { bab: "9-10-a21", kanji: "漢字", hira: "かんじ", romaji: "kanji", meaning: "Huruf Kanji",
         kanjiDist: ["漢子", "難字", "漢学"], tip: "Pakai じ (ji), bukan ち (chi).",
         exJp: "この漢字は難しいです。", exId: "Kanji ini sulit.",
         sents: [
-          { jp: "この漢字は難しいです。", id: "Kanji ini sulit." },
-          { jp: "毎日、新しい漢字を十個覚えます。", id: "Setiap hari saya menghafal 10 Kanji baru." },
-          { jp: "名前を漢字で書くことができます。", id: "Saya bisa menulis nama dengan Kanji." }
+          { jp: "この漢字は難しいです。", key: "漢字", id: "Kanji ini sulit." },
+          { jp: "名前を漢字で書くことができます。", key: "漢字", id: "Saya bisa menulis nama dengan Kanji." }
         ]},
       { bab: "9-10-a21", kanji: "無料", hira: "むりょう", romaji: "muryou", meaning: "Gratis",
         kanjiDist: ["無科", "舞料", "無半"], tip: "むりょう (pakai りょ + う).",
         exJp: "この教室は無料です。", exId: "Kelas ini gratis.",
         sents: [
-          { jp: "この教室は無料です。", id: "Kelas ini gratis." },
-          { jp: "体験レッスンは無料で参加できます。", id: "Kelas percobaan bisa diikuti secara gratis." },
-          { jp: "ここのWi-Fiは無料です。", id: "Wi-Fi di sini gratis." }
+          { jp: "この教室は無料です。", key: "無料", id: "Kelas ini gratis." },
+          { jp: "体験レッスンは無料で参加できます。", key: "無料", id: "Kelas percobaan bisa diikuti secara gratis." }
         ]},
       { bab: "9-10-a21", kanji: "言う", hira: "いう", romaji: "iu", meaning: "Berkata",
         kanjiDist: ["書く", "計う", "信う"], tip: "Hiragana selalu いう (iu).",
         exJp: "もう一度言ってください。", exId: "Tolong katakan sekali lagi.",
         sents: [
-          { jp: "もう一度言ってください。", id: "Tolong katakan sekali lagi." },
-          { jp: "日本語で何と言うか分かりません。", id: "Saya tidak tahu bagaimana mengatakannya dalam bahasa Jepang." },
-          { jp: "先生がゆっくり言いました。", id: "Guru mengatakannya dengan pelan." }
+          { jp: "もう一度言ってください。", key: "言って", id: "Tolong katakan sekali lagi." },
+          { jp: "日本語で何と言うか分かりません。", key: "言う", id: "Saya tidak tahu bagaimana mengatakannya dalam bahasa Jepang." }
         ]},
       { bab: "9-10-a21", kanji: "書く", hira: "かく", romaji: "kaku", meaning: "Menulis",
         kanjiDist: ["画く", "昼く", "言う"], tip: "Bentuk kamus かく (kaku).",
         exJp: "ここに名前を書いてください。", exId: "Tolong tulis nama di sini.",
         sents: [
-          { jp: "ここに名前を書いてください。", id: "Tolong tulis nama di sini." },
-          { jp: "毎日、日記を書くようにしています。", id: "Saya berusaha menulis buku harian setiap hari." },
-          { jp: "黒板に答えを書くのが大変でした。", id: "Menulis jawaban di papan tulis itu berat." }
+          { jp: "ここに名前を書いてください。", key: "書いて", id: "Tolong tulis nama di sini." },
+          { jp: "毎日、日記を書くようにしています。", key: "書く", id: "Saya berusaha menulis buku harian setiap hari." }
         ]},
       { bab: "9-10-a21", kanji: "貸す", hira: "かす", romaji: "kasu", meaning: "Meminjamkan",
         kanjiDist: ["借す", "賃す", "貨す"], tip: "貸す (かす) = meminjamkan.",
         exJp: "ペンを貸してもらえませんか。", exId: "Bolehkah saya meminjam pulpen?",
         sents: [
-          { jp: "ペンを貸してもらえませんか。", id: "Bolehkah saya meminjam pulpen?" },
-          { jp: "友達に本を貸しました。", id: "Saya meminjamkan buku kepada teman." },
-          { jp: "かさを持っていないので、貸してください。", id: "Karena tidak bawa payung, tolong pinjamkan." }
+          { jp: "ペンを貸してもらえませんか。", key: "貸して", id: "Bolehkah saya meminjam pulpen?" },
+          { jp: "友達に本を貸しました。", key: "貸しました", id: "Saya meminjamkan buku kepada teman." }
         ]},
       { bab: "9-10-a21", kanji: "教える", hira: "おしえる", romaji: "oshieru", meaning: "Mengajar / Memberitahu",
         kanjiDist: ["数える", "考える", "学える"], tip: "教える = mengajar; 数える = menghitung.",
         exJp: "先生に道を教えてもらいました。", exId: "Saya diberitahu jalan oleh guru.",
         sents: [
-          { jp: "先生に道を教えてもらいました。", id: "Saya diberitahu jalan oleh guru." },
-          { jp: "先輩が日本語を教える仕事をしてます。", id: "Senior bekerja mengajar bahasa Jepang." },
-          { jp: "この漢字の読み方を教えてくれませんか。", id: "Maukah memberitahu cara baca Kanji ini?" }
+          { jp: "先生に道を教えてもらいました。", key: "教えて", id: "Saya diberitahu jalan oleh guru." },
+          { jp: "先輩が日本語を教える仕事をしています。", key: "教える", id: "Senior bekerja mengajar bahasa Jepang." }
         ]},
       { bab: "9-10-a21", kanji: "説明する", hira: "せつめいする", romaji: "setsumei suru", meaning: "Menjelaskan",
         kanjiDist: ["読明する", "説朋する", "参加する"], tip: "説 = せつ, 明 = めい.",
         exJp: "先生がルールを説明します。", exId: "Guru menjelaskan peraturannya.",
         sents: [
-          { jp: "先生がルールを説明します。", id: "Guru menjelaskan peraturannya." },
-          { jp: "もう一度、分かりやすく説明してください。", id: "Tolong jelaskan sekali lagi dengan mudah dipahami." },
-          { jp: "日本の文化を説明するの難しいです。", id: "Menjelaskan budaya Jepang itu sulit." }
+          { jp: "先生がルールを説明します。", key: "説明します", id: "Guru menjelaskan peraturannya." },
+          { jp: "もう一度、分かりやすく説明してください。", key: "説明して", id: "Tolong jelaskan sekali lagi dengan mudah dipahami." }
         ]},
       { bab: "9-10-a21", kanji: "午前", hira: "ごぜん", romaji: "gozen", meaning: "AM (Pagi)",
         kanjiDist: ["午後", "牛前", "平前"], tip: "午前 (ごぜん) = AM.",
         exJp: "午前9時に始まります。", exId: "Mulai jam 9 pagi.",
         sents: [
-          { jp: "午前9時に始まります。", id: "Mulai jam 9 pagi." },
-          { jp: "明日の午前はアルバイトがあります。", id: "Besok pagi saya ada kerja paruh waktu." },
-          { jp: "会議は午前10時からです。", id: "Rapat mulai dari jam 10 pagi." }
+          { jp: "午前9時に始まります。", key: "午前", id: "Mulai jam 9 pagi." },
+          { jp: "明日の午前はアルバイトがあります。", key: "午前", id: "Besok pagi saya ada kerja paruh waktu." }
         ]},
       { bab: "9-10-a21", kanji: "午後", hira: "ごご", romaji: "gogo", meaning: "PM (Siang–Malam)",
         kanjiDist: ["午前", "牛後", "午役"], tip: "Dua-duanya dakuten: ごご.",
         exJp: "午後2時に会いましょう。", exId: "Mari bertemu jam 2 siang.",
         sents: [
-          { jp: "午後2時に会いましょう。", id: "Mari bertemu jam 2 siang." },
-          { jp: "午後は図書館で勉強します。", id: "Siang sampai sore saya belajar di perpustakaan." },
-          { jp: "映画は午後7時に終わります。", id: "Filmnya selesai jam 7 malam." }
+          { jp: "午後2時に会いましょう。", key: "午後", id: "Mari bertemu jam 2 siang." },
+          { jp: "午後は図書館で勉強します。", key: "午後", id: "Siang sampai sore saya belajar di perpustakaan." }
         ]},
       { bab: "9-10-a21", kanji: "教科書", hira: "きょうかしょ", romaji: "kyoukasho", meaning: "Buku pelajaran",
         kanjiDist: ["教室", "数科書", "教料書"], tip: "しょ pendek, きょう panjang.",
         exJp: "教科書を忘れないでください。", exId: "Jangan lupa bawa buku pelajaran.",
         sents: [
-          { jp: "教科書を忘れないでください。", id: "Jangan lupa bawa buku pelajaran." },
-          { jp: "この教科書はとても分かりやすいです。", id: "Buku pelajaran ini sangat mudah dipahami." },
-          { jp: "教科書の10ページを開けてください。", id: "Silakan buka halaman 10 buku pelajaran." }
+          { jp: "教科書を忘れないでください。", key: "教科書", id: "Jangan lupa bawa buku pelajaran." },
+          { jp: "この教科書はとても分かりやすいです。", key: "教科書", id: "Buku pelajaran ini sangat mudah dipahami." }
         ]},
       { bab: "9-10-a21", kanji: "教室", hira: "きょうしつ", romaji: "kyoushitsu", meaning: "Ruang kelas",
         kanjiDist: ["教科書", "数室", "教屋"], tip: "教 = きょう, 室 = しつ.",
         exJp: "教室は3階にあります。", exId: "Ruang kelas ada di lantai 3.",
         sents: [
-          { jp: "教室は3階にあります。", id: "Ruang kelas ada di lantai 3." },
-          { jp: "朝早く教室に入って勉強します。", id: "Pagi-pagi masuk ruang kelas untuk belajar." },
-          { jp: "この教室はエアコンが涼しいです。", id: "AC di ruang kelas ini sejuk." }
+          { jp: "教室は3階にあります。", key: "教室", id: "Ruang kelas ada di lantai 3." },
+          { jp: "朝早く教室に入って勉強します。", key: "教室", id: "Pagi-pagi masuk ruang kelas untuk belajar." }
         ]},
       { bab: "9-10-a21", kanji: "先生", hira: "せんせい", romaji: "sensei", meaning: "Guru",
         kanjiDist: ["光生", "先牛", "洗生"], tip: "Pakai せい (sei).",
         exJp: "先生、質問があります。", exId: "Guru, saya ada pertanyaan.",
         sents: [
-          { jp: "先生、質問があります。", id: "Guru, saya ada pertanyaan." },
-          { jp: "日本語の先生はとても優しいです。", id: "Guru bahasa Jepang sangat baik hati." },
-          { jp: "先生にメールを送りました。", id: "Saya sudah mengirim email ke guru." }
+          { jp: "先生、質問があります。", key: "先生", id: "Guru, saya ada pertanyaan." },
+          { jp: "日本語の先生はとても優しいです。", key: "先生", id: "Guru bahasa Jepang sangat baik hati." }
         ]},
       { bab: "9-10-a21", kanji: "全部", hira: "ぜんぶ", romaji: "zenbu", meaning: "Semuanya",
         kanjiDist: ["金部", "全陪", "全倍"], tip: "Dua-duanya dakuten: ぜんぶ.",
         exJp: "全部で5回のコースです。", exId: "Total semuanya 5 kali kursus.",
         sents: [
-          { jp: "全部で5回のコースです。", id: "Ini kursus dengan total semuanya 5 kali." },
-          { jp: "宿題を全部終わらせました。", id: "Saya sudah menyelesaikan semua PR." },
-          { jp: "ここにある本を全部読みました。", id: "Saya sudah membaca semua buku yang ada di sini." }
+          { jp: "全部で5回のコースです。", key: "全部", id: "Ini kursus dengan total semuanya 5 kali." },
+          { jp: "宿題を全部終わらせました。", key: "全部", id: "Saya sudah menyelesaikan semua PR." }
         ]},
       { bab: "9-10-a21", kanji: "～回", hira: "かい", romaji: "kai", meaning: "~ kali",
         kanjiDist: ["～口", "～日", "～国"], tip: "Kotak di dalam kotak = 回.",
         exJp: "週に2回練習します。", exId: "Saya latihan 2 kali seminggu.",
         sents: [
-          { jp: "週に2回、体育館で運動します。", id: "Seminggu 2 kali saya olahraga di gym." },
-          { jp: "日本へ3回行ったことがあります。", id: "Saya pernah pergi ke Jepang 3 kali." },
-          { jp: "もう一度、1回だけ聞いてください。", id: "Tolong dengarkan sekali lagi saja." }
+          { jp: "週に2回、体育館で運動します。", key: "回", id: "Seminggu 2 kali saya olahraga di gym." },
+          { jp: "日本へ3回行ったことがあります。", key: "回", id: "Saya pernah pergi ke Jepang 3 kali." }
         ]},
       { bab: "9-10-a21", kanji: "参加する", hira: "さんかする", romaji: "sanka suru", meaning: "Ikut serta",
         kanjiDist: ["用意する", "参力する", "説明する"], tip: "参 = さん, 加 = か.",
         exJp: "イベントに参加したいです。", exId: "Saya ingin ikut serta dalam acara itu.",
         sents: [
-          { jp: "イベントに参加したいです。", id: "Saya ingin ikut serta dalam acara itu." },
-          { jp: "みんなでお祭りに参加しました。", id: "Kami semua ikut serta dalam festival." },
-          { jp: "ボランティアに参加するつもりです。", id: "Saya berencana ikut serta jadi sukarelawan." }
+          { jp: "イベントに参加したいです。", key: "参加したい", id: "Saya ingin ikut serta dalam acara itu." },
+          { jp: "みんなでお祭りに参加しました。", key: "参加しました", id: "Kami semua ikut serta dalam festival." }
         ]},
       { bab: "9-10-a21", kanji: "用意する", hira: "よういする", romaji: "youi suru", meaning: "Menyiapkan",
         kanjiDist: ["参加する", "用音する", "角意する"], tip: "用 = よう (panjang), 意 = い.",
         exJp: "筆記用具を用意してください。", exId: "Tolong siapkan alat tulis.",
         sents: [
-          { jp: "筆記用具を用意してください。", id: "Tolong siapkan alat tulis." },
-          { jp: "明日のテストのために準備を用意します。", id: "Saya menyiapkan perlengkapan untuk tes besok." },
-          { jp: "飲み物は自分で用意するといいですよ。", id: "Sebaiknya minuman disiapkan sendiri ya." }
+          { jp: "筆記用具を用意してください。", key: "用意して", id: "Tolong siapkan alat tulis." },
+          { jp: "飲み物は自分で用意するといいですよ。", key: "用意する", id: "Sebaiknya minuman disiapkan sendiri ya." }
         ]},
 
       // BAB 9 A2.2
@@ -593,81 +587,71 @@
         kanjiDist: ["最返", "取近", "最進"], tip: "最 = さい, 近 = きん.",
         exJp: "最近、友だちが増えました。", exId: "Akhir-akhir ini teman saya bertambah.",
         sents: [
-          { jp: "最近、趣味のサークルに入って友だちが増えました。", id: "Akhir-akhir ini saya ikut komunitas hobi lalu teman bertambah." },
-          { jp: "最近、朝ジョギングをしています。", id: "Akhir-akhir ini saya jogging pagi." },
-          { jp: "最近、とても寒くなりましたね。", id: "Akhir-akhir ini jadi sangat dingin ya." }
+          { jp: "最近、趣味のサークルに入って友だちが増えました。", key: "最近", id: "Akhir-akhir ini saya ikut komunitas hobi lalu teman bertambah." },
+          { jp: "最近、朝ジョギングをしています。", key: "最近", id: "Akhir-akhir ini saya jogging pagi." }
         ]},
       { bab: "9-a22", kanji: "授業", hira: "じゅぎょう", romaji: "jugyou", meaning: "Pelajaran / Kelas",
         kanjiDist: ["受業", "授養", "卒業"], tip: "じゅ pendek, ぎょう panjang!",
         exJp: "日本語の授業は大変でした。", exId: "Kelas bahasa Jepang terasa berat.",
         sents: [
-          { jp: "日本語の授業は、きびしくて大変でした。", id: "Kelas bahasa Jepang ketat dan berat." },
-          { jp: "今日の授業はとても面白かったです。", id: "Pelajaran hari ini sangat menarik." },
-          { jp: "授業に遅れないように走りました。", id: "Saya berlari supaya tidak terlambat masuk kelas." }
+          { jp: "日本語の授業は、きびしくて大変でした。", key: "授業", id: "Kelas bahasa Jepang ketat dan berat." },
+          { jp: "今日の授業はとても面白かったです。", key: "授業", id: "Pelajaran hari ini sangat menarik." }
         ]},
       { bab: "9-a22", kanji: "問題", hira: "もんだい", romaji: "mondai", meaning: "Masalah / Soal",
         kanjiDist: ["間題", "聞題", "問頭"], tip: "問 = もん, 題 = だい.",
         exJp: "何か問題はありませんか。", exId: "Apakah tidak ada masalah?",
         sents: [
-          { jp: "何か問題や困ったことはありませんか？", id: "Apakah ada masalah atau kesulitan?" },
-          { jp: "このテストの問題は少し難しいです。", id: "Soal tes ini sedikit sulit." },
-          { jp: "みんなで問題を解決しました。", id: "Kami semua menyelesaikan masalahnya." }
+          { jp: "何か問題や困ったことはありませんか？", key: "問題", id: "Apakah ada masalah atau kesulitan?" },
+          { jp: "このテストの問題は少し難しいです。", key: "問題", id: "Soal tes ini sedikit sulit." }
         ]},
       { bab: "9-a22", kanji: "大変(な)", hira: "たいへん", romaji: "taihen", meaning: "Berat / Susah",
         kanjiDist: ["太変(な)", "大恋(な)", "天変(な)"], tip: "大 dibaca たい, 変 dibaca へん.",
         exJp: "仕事は大変ですが楽しいです。", exId: "Pekerjaan berat tapi menyenangkan.",
         sents: [
-          { jp: "日本語の授業は、きびしくて大変でした。", id: "Kelas bahasa Jepang ketat dan berat." },
-          { jp: "一人で引っ越しをするのは大変です。", id: "Pindahan sendirian itu merepotkan/berat." },
-          { jp: "毎日、早起きするのが大変です。", id: "Bangun pagi setiap hari itu susah." }
+          { jp: "日本語の授業は、きびしくて大変でした。", key: "大変", id: "Kelas bahasa Jepang ketat dan berat." },
+          { jp: "一人で引っ越しをするのは大変です。", key: "大変", id: "Pindahan sendirian itu merepotkan/berat." }
         ]},
       { bab: "9-a22", kanji: "困る", hira: "こまる", romaji: "komaru", meaning: "Kesulitan / Repot",
         kanjiDist: ["因る", "固る", "回まる"], tip: "Pohon (木) di dalam kotak = 困る.",
         exJp: "困ったことがあったら言ってください。", exId: "Kalau ada kesulitan tolong beri tahu.",
         sents: [
-          { jp: "何か問題や困ったことはありませんか？", id: "Apakah ada masalah atau hal yang merepotkan?" },
-          { jp: "道が分からなくて困りました。", id: "Saya bingung/kesulitan karena tidak tahu jalan." },
-          { jp: "財布を忘れて困っています。", id: "Saya sedang repot karena lupa bawa dompet." }
+          { jp: "何か問題や困ったことはありませんか？", key: "困った", id: "Apakah ada masalah atau hal yang merepotkan?" },
+          { jp: "道が分からなくて困りました。", key: "困りました", id: "Saya bingung/kesulitan karena tidak tahu jalan." }
         ]},
       { bab: "9-a22", kanji: "違う", hira: "ちがう", romaji: "chigau", meaning: "Berbeda / Salah",
         kanjiDist: ["違え", "通う", "這う"], tip: "Pakai dakuten が (ちがう).",
         exJp: "文化が違って苦労しました。", exId: "Budayanya berbeda jadi bersusah payah.",
         sents: [
-          { jp: "日本で仕事を始めたとき、文化が違って苦労しました。", id: "Saat mulai kerja di Jepang, budayanya berbeda." },
-          { jp: "この答えは違うと思います。", id: "Menurut saya jawaban ini salah/berbeda." },
-          { jp: "国によって習慣が違います。", id: "Kebiasaan berbeda-beda tergantung negaranya." }
+          { jp: "日本で仕事を始めたとき、文化が違って苦労しました。", key: "違って", id: "Saat mulai kerja di Jepang, budayanya berbeda." },
+          { jp: "この答えは違うと思います。", key: "違う", id: "Menurut saya jawaban ini salah/berbeda." }
         ]},
       { bab: "9-a22", kanji: "慣れる", hira: "なれる", romaji: "nareru", meaning: "Terbiasa",
         kanjiDist: ["貫れる", "惜れる", "慢れる"], tip: "Radikal hati (忄) = 慣れる.",
         exJp: "日本の生活にはもう慣れましたか。", exId: "Apakah sudah terbiasa hidup di Jepang?",
         sents: [
-          { jp: "日本の生活には、もう慣れましたか？", id: "Apakah kamu sudah terbiasa dengan kehidupan di Jepang?" },
-          { jp: "新しい仕事に少しずつ慣れてきました。", id: "Saya mulai sedikit demi sedikit terbiasa dengan pekerjaan baru." },
-          { jp: "寒い天気に慣れるまで時間がかかりました。", id: "Butuh waktu untuk terbiasa dengan cuaca dingin." }
+          { jp: "日本の生活には、もう慣れましたか？", key: "慣れました", id: "Apakah kamu sudah terbiasa dengan kehidupan di Jepang?" },
+          { jp: "新しい仕事に少しずつ慣れてきました。", key: "慣れて", id: "Saya mulai sedikit demi sedikit terbiasa dengan pekerjaan baru." }
         ]},
       { bab: "9-a22", kanji: "増える", hira: "ふえる", romaji: "fueru", meaning: "Bertambah",
         kanjiDist: ["憎える", "贈える", "層える"], tip: "Radikal tanah (土) = 増える.",
         exJp: "最近、友だちが増えました。", exId: "Akhir-akhir ini teman saya bertambah.",
         sents: [
-          { jp: "最近、趣味のサークルに入って友だちが増えました。", id: "Akhir-akhir ini teman saya bertambah." },
-          { jp: "毎日練習して、分かる漢字が増えました。", id: "Karena latihan tiap hari, Kanji yang saya tahu bertambah." },
-          { jp: "休みの日は人が増えます。", id: "Saat hari libur jumlah orang bertambah." }
+          { jp: "最近、趣味のサークルに入って友だちが増えました。", key: "増えました", id: "Akhir-akhir ini teman saya bertambah." },
+          { jp: "毎日練習して、分かる漢字が増えました。", key: "増えました", id: "Karena latihan tiap hari, Kanji yang saya tahu bertambah." }
         ]},
       { bab: "9-a22", kanji: "笑う", hira: "わらう", romaji: "warau", meaning: "Tertawa",
         kanjiDist: ["咲う", "等う", "答う"], tip: "Bambu (⺮) + 夭 = 笑う.",
         exJp: "ドラマを見てたくさん笑いました。", exId: "Nonton drama banyak tertawa.",
         sents: [
-          { jp: "ドラマを見て、たくさん笑いました。", id: "Sambil nonton drama saya banyak tertawa." },
-          { jp: "友達と話して楽しく笑いました。", id: "Ngobrol dengan teman dan tertawa senang." },
-          { jp: "いつも笑顔で笑う人が好きです。", id: "Saya suka orang yang selalu tersenyum/tertawa." }
+          { jp: "ドラマを見て、たくさん笑いました。", key: "笑いました", id: "Sambil nonton drama saya banyak tertawa." },
+          { jp: "いつも笑顔で笑う人が好きです。", key: "笑う", id: "Saya suka orang yang selalu tersenyum/tertawa." }
         ]},
       { bab: "9-a22", kanji: "苦労する", hira: "くろうする", romaji: "kurou suru", meaning: "Bersusah payah",
         kanjiDist: ["若労する", "古労する", "参加する"], tip: "苦 = く, 労 = ろう (panjang!).",
         exJp: "文化が違って苦労しました。", exId: "Budayanya beda jadi bersusah payah.",
         sents: [
-          { jp: "文化が違って、苦労しました。", id: "Karena budayanya berbeda, saya bersusah payah." },
-          { jp: "最初は言葉が通じなくて苦労しました。", id: "Awalnya bersusah payah karena bahasanya tidak nyambung." },
-          { jp: "仕事を見つけるのに苦労しました。", id: "Saya berjuang keras untuk mencari pekerjaan." }
+          { jp: "文化が違って、苦労しました。", key: "苦労しました", id: "Karena budayanya berbeda, saya bersusah payah." },
+          { jp: "最初は言葉が通じなくて苦労しました。", key: "苦労しました", id: "Awalnya bersusah payah karena bahasanya tidak nyambung." }
         ]},
 
       // BAB 10 A2.2
@@ -675,81 +659,71 @@
         kanjiDist: ["布望", "希忘", "希忙"], tip: "希 = き, 望 = ぼう (panjang).",
         exJp: "将来の夢や希望は何ですか。", exId: "Apa mimpi dan harapanmu?",
         sents: [
-          { jp: "将来の夢や希望は何ですか？", id: "Apa mimpi dan harapanmu di masa depan?" },
-          { jp: "私の希望は日本で働くことです。", id: "Harapan saya adalah bekerja di Jepang." },
-          { jp: "希望を捨てないで頑張ります。", id: "Saya berjuang tanpa membuang harapan." }
+          { jp: "将来の夢や希望は何ですか？", key: "希望", id: "Apa mimpi dan harapanmu di masa depan?" },
+          { jp: "私の希望は日本で働くことです。", key: "希望", id: "Harapan saya adalah bekerja di Jepang." }
         ]},
       { bab: "10-a22", kanji: "募集", hira: "ぼしゅう", romaji: "boshuu", meaning: "Lowongan / Rekrutmen",
         kanjiDist: ["幕集", "暮集", "募焦"], tip: "ぼ pendek, しゅう panjang!",
         exJp: "仕事の募集はこちらを見てください。", exId: "Lihat lowongan kerja di sini.",
         sents: [
-          { jp: "仕事の募集の情報は、こちらを見てください。", id: "Untuk info lowongan kerja, lihat di sini." },
-          { jp: "アルバイトの募集を見つけました。", id: "Saya menemukan lowongan kerja paruh waktu." },
-          { jp: "イベントの参加者を募集しています。", id: "Sedang membuka pendaftaran peserta acara." }
+          { jp: "仕事の募集の情報は、こちらを見てください。", key: "募集", id: "Untuk info lowongan kerja, lihat di sini." },
+          { jp: "アルバイトの募集を見つけました。", key: "募集", id: "Saya menemukan lowongan kerja paruh waktu." }
         ]},
       { bab: "10-a22", kanji: "特に", hira: "とくに", romaji: "tokuni", meaning: "Terutama / Khususnya",
         kanjiDist: ["持に", "待に", "時に"], tip: "Radikal sapi (牜) = 特.",
         exJp: "特に外国語の勉強をがんばっています。", exId: "Terutama semangat belajar bahasa asing.",
         sents: [
-          { jp: "特に外国語の勉強をがんばっています。", id: "Terutama saya berjuang keras belajar bahasa asing." },
-          { jp: "日本の料理はどれも美味しいですが、特に寿司が好きです。", id: "Semua masakan Jepang enak, terutama sushi." },
-          { jp: "今日は特に暑いですね。", id: "Hari ini terutama sangat panas ya." }
+          { jp: "特に外国語の勉強をがんばっています。", key: "特に", id: "Terutama saya berjuang keras belajar bahasa asing." },
+          { jp: "今日は特に暑いですね。", key: "特に", id: "Hari ini terutama sangat panas ya." }
         ]},
       { bab: "10-a22", kanji: "住む", hira: "すむ", romaji: "sumu", meaning: "Tinggal (menetap)",
         kanjiDist: ["往む", "注む", "柱む"], tip: "Orang (亻) + 主 = 住む.",
         exJp: "いつか海の近くに住みたいです。", exId: "Suatu saat ingin tinggal dekat laut.",
         sents: [
-          { jp: "いつか海の近くに住みたいです。", id: "Suatu saat saya ingin tinggal di dekat laut." },
-          { jp: "今、会社の寮に住んでいます。", id: "Sekarang saya tinggal di asrama perusahaan." },
-          { jp: "静かな町に住むのが好きです。", id: "Saya suka tinggal di kota yang tenang." }
+          { jp: "いつか海の近くに住みたいです。", key: "住みたい", id: "Suatu saat saya ingin tinggal di dekat laut." },
+          { jp: "今、会社の寮に住んでいます。", key: "住んで", id: "Sekarang saya tinggal di asrama perusahaan." }
         ]},
       { bab: "10-a22", kanji: "建てる", hira: "たてる", romaji: "tateru", meaning: "Membangun",
         kanjiDist: ["健てる", "律てる", "鍵てる"], tip: "建てる = membangun gedung/rumah.",
         exJp: "大きな家を建てたいと思います。", exId: "Saya ingin membangun rumah besar.",
         sents: [
-          { jp: "家族のために、大きな家を建てたいと思います。", id: "Demi keluarga saya ingin membangun rumah besar." },
-          { jp: "駅の前に新しいビルを建てています。", id: "Sedang membangun gedung baru di depan stasiun." },
-          { jp: "将来、自分の店を建てるのが夢です。", id: "Mimpi saya membangun toko sendiri di masa depan." }
+          { jp: "家族のために、大きな家を建てたいと思います。", key: "建てたい", id: "Demi keluarga saya ingin membangun rumah besar." },
+          { jp: "駅の前に新しいビルを建てています。", key: "建てて", id: "Sedang membangun gedung baru di depan stasiun." }
         ]},
       { bab: "10-a22", kanji: "続ける", hira: "つづける", romaji: "tsuzukeru", meaning: "Melanjutkan",
         kanjiDist: ["読ける", "統ける", "絶ける"], tip: "Pakai づ (つづける), bukan ず.",
         exJp: "日本語の勉強は続けたほうがいいですよ。", exId: "Sebaiknya terus lanjut belajar bahasa Jepang.",
         sents: [
-          { jp: "卒業したあとも、日本語の勉強は続けたほうがいいですよ。", id: "Setelah lulus pun sebaiknya lanjut belajar bahasa Jepang." },
-          { jp: "毎日運動を続けています。", id: "Saya terus melanjutkan olahraga setiap hari." },
-          { jp: "あきらめないで続けることが大切です。", id: "Terus melanjutkan tanpa menyerah itu penting." }
+          { jp: "卒業したあとも、日本語の勉強は続けたほうがいいですよ。", key: "続けた", id: "Setelah lulus pun sebaiknya lanjut belajar bahasa Jepang." },
+          { jp: "毎日運動を続けています。", key: "続けて", id: "Saya terus melanjutkan olahraga setiap hari." }
         ]},
       { bab: "10-a22", kanji: "考える", hira: "かんがえる", romaji: "kangaeru", meaning: "Berpikir / Memikirkan",
         kanjiDist: ["孝える", "老える", "教える"], tip: "かんがえる (dakuten が).",
         exJp: "人の役に立つ仕事がしたいと考えています。", exId: "Saya berpikir ingin kerja yang bermanfaat.",
         sents: [
-          { jp: "人の役に立つ仕事がしたいと考えています。", id: "Saya berpikir ingin pekerjaan yang bermanfaat." },
-          { jp: "よく考えてから決めます。", id: "Saya memutuskan setelah berpikir matang." },
-          { jp: "将来のことを考える時間が必要です。", id: "Perlu waktu untuk memikirkan masa depan." }
+          { jp: "人の役に立つ仕事がしたいと考えています。", key: "考えて", id: "Saya berpikir ingin pekerjaan yang bermanfaat." },
+          { jp: "よく考えてから決めます。", key: "考えて", id: "Saya memutuskan setelah berpikir matang." }
         ]},
       { bab: "10-a22", kanji: "役に立つ", hira: "やくにたつ", romaji: "yakunitatsu", meaning: "Bermanfaat / Berguna",
         kanjiDist: ["投に立つ", "役に泣つ", "役に立っ"], tip: "やくにたつ (tanpa dakuten).",
         exJp: "人の役に立つ仕事がしたいです。", exId: "Saya ingin pekerjaan yang bermanfaat.",
         sents: [
-          { jp: "人の役に立つ仕事がしたいです。", id: "Saya ingin pekerjaan yang bermanfaat bagi orang lain." },
-          { jp: "このアプリは勉強にとても役に立ちます。", id: "Aplikasi ini sangat berguna untuk belajar." },
-          { jp: "辞書は毎日役に立つ道具です。", id: "Kamus adalah alat yang berguna setiap hari." }
+          { jp: "人の役に立つ仕事がしたいです。", key: "役に立つ", id: "Saya ingin pekerjaan yang bermanfaat bagi orang lain." },
+          { jp: "このアプリは勉強にとても役に立ちます。", key: "役に立ちます", id: "Aplikasi ini sangat berguna untuk belajar." }
         ]},
       { bab: "10-a22", kanji: "卒業する", hira: "そつぎょうする", romaji: "sotsugyou suru", meaning: "Lulus",
         kanjiDist: ["留学する", "率業する", "卒養する"], tip: "卒 = そつ, 業 = ぎょう (panjang).",
         exJp: "卒業したあとも勉強を続けます。", exId: "Setelah lulus pun lanjut belajar.",
         sents: [
-          { jp: "卒業したあとも、勉強を続けます。", id: "Setelah lulus pun saya akan terus belajar." },
-          { jp: "来年の春に大学を卒業する予定です。", id: "Musim semi tahun depan saya rencana lulus kuliah." },
-          { jp: "高校を卒業してから働きました。", id: "Saya bekerja setelah lulus SMA." }
+          { jp: "卒業したあとも、勉強を続けます。", key: "卒業した", id: "Setelah lulus pun saya akan terus belajar." },
+          { jp: "来年の春に大学を卒業する予定です。", key: "卒業する", id: "Musim semi tahun depan saya rencana lulus kuliah." }
         ]},
       { bab: "10-a22", kanji: "留学する", hira: "りゅうがくする", romaji: "ryuugaku suru", meaning: "Belajar ke luar negeri",
         kanjiDist: ["卒業する", "貿学する", "留覚する"], tip: "留 = りゅう (panjang), 学 = がく.",
         exJp: "留学するために勉強をがんばっています。", exId: "Berjuang belajar untuk studi ke luar negeri.",
         sents: [
-          { jp: "留学するために、外国語の勉強をがんばっています。", id: "Berjuang belajar bahasa asing untuk studi ke luar negeri." },
-          { jp: "来年、日本へ留学するつもりです。", id: "Tahun depan saya berencana belajar ke Jepang." },
-          { jp: "友達はアメリカに留学しています。", id: "Teman saya sedang belajar di Amerika." }
+          { jp: "留学するために、外国語の勉強をがんばっています。", key: "留学する", id: "Berjuang belajar bahasa asing untuk studi ke luar negeri." },
+          { jp: "来年、日本へ留学するつもりです。", key: "留学する", id: "Tahun depan saya berencana belajar ke Jepang." }
         ]}
     ];
 
@@ -801,10 +775,13 @@
       u.lang = "ja-JP"; u.rate = rate;
       window.speechSynthesis.speak(u);
     }
-    function makeCloze(sentence, target) {
+    function makeCloze(sent, target) {
+      if (sent.key && sent.jp.includes(sent.key)) {
+        return sent.jp.replace(sent.key, "（　　）");
+      }
       const clean = target.replace(/\(.*?\)|～/g, "");
-      if (sentence.includes(clean)) return sentence.replace(clean, "（　　）");
-      return sentence.replace(target.slice(0, 2), "（　　）");
+      if (sent.jp.includes(clean)) return sent.jp.replace(clean, "（　　）");
+      return sent.jp.replace(target.slice(0, 2), "（　　）");
     }
 
     let selectedBabs = new Set(BAB_ORDER);
@@ -818,7 +795,7 @@
       if (selectedBabs.size === BAB_ORDER.length) return "Semua Bab";
       return BAB_ORDER.filter(b => selectedBabs.has(b)).map(b => BAB_LABELS[b]).join(" + ");
     }
-    function getStorageKey() { return `kanji_best_${BAB_ORDER.filter(b => selectedBabs.has(b)).join("_")}_${selectedMode}`; }
+    function getStorageKey() { return `kanji_best_v2_${BAB_ORDER.filter(b => selectedBabs.has(b)).join("_")}_${selectedMode}`; }
     function getBestScore() { const v = localStorage.getItem(getStorageKey()); return v === null ? null : Number(v); }
     function saveBestScore(pct) {
       const prev = getBestScore();
@@ -837,10 +814,13 @@
       const babSummary = document.getElementById("babSummary");
       const bestScoreBar = document.getElementById("bestScoreBar");
       const modeClozeTitle = document.getElementById("modeClozeTitle");
+      const modeMixedTitle = document.getElementById("modeMixedTitle");
       const btnBabAll = document.getElementById("btnBabAll");
       const babBtns = document.querySelectorAll(".bab-btn[data-bab]:not([data-bab='all'])");
       const modeBtns = document.querySelectorAll(".mode-btn");
       const audioPanel = document.getElementById("audioPanel");
+      const hintBtnWrap = document.getElementById("hintBtnWrap");
+      const btnToggleHint = document.getElementById("btnToggleHint");
       const qSubId = document.getElementById("qSubId");
 
       function updateBestBar() {
@@ -853,8 +833,9 @@
         babBtns.forEach(btn => btn.classList.toggle("active", !isAll && selectedBabs.has(btn.dataset.bab)));
         const list = getFilteredData();
         const label = getSelectedLabel();
-        babSummary.textContent = `Aktif: ${label} • ${list.length} Kanji (${list.length * 3} kalimat rumpang)`;
-        modeClozeTitle.textContent = `2. 📝 Teks Rumpang 3 Variasi (${list.length * 3} Soal)`;
+        babSummary.textContent = `Aktif: ${label} • ${list.length} Kanji (${list.length * 2} soal rumpang)`;
+        modeClozeTitle.textContent = `2. 📝 Teks Rumpang Sulit (${list.length * 2} Soal)`;
+        modeMixedTitle.textContent = `5. 🔥 Campuran Sulit (${list.length * 2} Soal)`;
         headerPill.textContent = `${list.length} Kosakata • ${isAll ? "3 Bab" : label}`;
         updateBestBar();
       }
@@ -881,7 +862,7 @@
 
       function buildQuestions(list, mode) {
         const qs = [];
-        if (mode === "cloze_3x") {
+        if (mode === "cloze_2x") {
           list.forEach(item => {
             item.sents.forEach((s, idx) => qs.push({ item, type: "cloze", sent: s, varNo: idx + 1 }));
           });
@@ -895,7 +876,6 @@
             const s = item.sents[Math.floor(Math.random() * item.sents.length)];
             qs.push({ item, type: "audio_cloze", sent: s });
             qs.push({ item, type: "cloze", sent: s });
-            qs.push({ item, type: "typing", sent: s });
           });
           return shuffle(qs);
         }
@@ -924,7 +904,8 @@
         const optsBox = document.getElementById("optionsContainer");
         const typeBox = document.getElementById("typingContainer");
         const qMain = document.getElementById("qMain");
-        optsBox.innerHTML = ""; qMain.className = "q-main"; audioPanel.className = "audio-panel"; qSubId.style.display = "none";
+        optsBox.innerHTML = ""; qMain.className = "q-main"; audioPanel.className = "audio-panel";
+        hintBtnWrap.style.display = "none"; qSubId.style.display = "none";
 
         if (type === "typing") {
           optsBox.style.display = "none"; typeBox.style.display = "flex";
@@ -943,21 +924,42 @@
         let opts = [], answer = item.kanji;
 
         if (type === "audio_cloze") {
-          document.getElementById("qBadge").textContent = "🎧 AUDIO TEKS RUMPANG";
-          document.getElementById("qInstruction").textContent = "Dengarkan audio, lalu pilih Kanji yang mengisi （　　）:";
-          qMain.textContent = makeCloze(sent.jp, item.kanji);
-          qMain.classList.add("sentence-mode");
+          document.getElementById("qBadge").textContent = "🎧 AUDIO (TEKS TERSEMBUNYI)";
+          document.getElementById("qInstruction").textContent = "Dengarkan audio, lalu pilih Kanji yang kamu dengar:";
+          qMain.textContent = "🔒 Teks disembunyikan — dengarkan audio";
+          qMain.classList.add("hidden-text");
           audioPanel.className = "audio-panel show";
+          hintBtnWrap.style.display = "block";
+          btnToggleHint.textContent = "👁️ Buka Teks Hint";
+          btnToggleHint.onclick = () => {
+            if (qMain.classList.contains("hidden-text")) {
+              qMain.textContent = makeCloze(sent, item.kanji);
+              qMain.className = "q-main sentence-mode";
+              btnToggleHint.textContent = "🙈 Sembunyikan Teks";
+            } else {
+              qMain.textContent = "🔒 Teks disembunyikan — dengarkan audio";
+              qMain.className = "q-main hidden-text";
+              btnToggleHint.textContent = "👁️ Buka Teks Hint";
+            }
+          };
           document.getElementById("btnPlayNormal").onclick = () => speakJapanese(sent.jp, 0.9);
           document.getElementById("btnPlaySlow").onclick = () => speakJapanese(sent.jp, 0.6);
           opts = shuffle([item.kanji, ...item.kanjiDist]);
           setTimeout(() => speakJapanese(sent.jp, 0.9), 200);
         } else if (type === "cloze") {
-          document.getElementById("qBadge").textContent = q.varNo ? `📝 TEKS RUMPANG (${q.varNo}/3)` : "📝 TEKS RUMPANG";
+          document.getElementById("qBadge").textContent = q.varNo ? `📝 TEKS RUMPANG (${q.varNo}/2)` : "📝 TEKS RUMPANG";
           document.getElementById("qInstruction").textContent = "Pilih Kanji wajib yang paling tepat untuk kalimat ini:";
-          qMain.textContent = makeCloze(sent.jp, item.kanji);
+          qMain.textContent = makeCloze(sent, item.kanji);
           qMain.classList.add("sentence-mode");
-          qSubId.style.display = "block"; qSubId.textContent = `"${sent.id}"`;
+          qSubId.textContent = `"${sent.id}"`;
+          qSubId.style.display = "none";
+          hintBtnWrap.style.display = "block";
+          btnToggleHint.textContent = "💡 Buka Arti Indonesia (Hint)";
+          btnToggleHint.onclick = () => {
+            const shown = qSubId.style.display === "block";
+            qSubId.style.display = shown ? "none" : "block";
+            btnToggleHint.textContent = shown ? "💡 Buka Arti Indonesia (Hint)" : "🙈 Sembunyikan Arti";
+          };
           opts = shuffle([item.kanji, ...item.kanjiDist]);
         } else {
           document.getElementById("qBadge").textContent = "🔍 KANJI MIRIP";
@@ -979,6 +981,11 @@
               if (b.querySelector("span:last-child").textContent === answer) b.classList.add("correct");
             });
             if (!ok) btn.classList.add("wrong");
+            if (type === "audio_cloze") {
+              qMain.textContent = makeCloze(sent, item.kanji);
+              qMain.className = "q-main sentence-mode";
+              hintBtnWrap.style.display = "none";
+            }
             showFeedback(ok, opt, q);
           };
           optsBox.appendChild(btn);
